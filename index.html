@@ -10,6 +10,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Open Me When">
 <link rel="apple-touch-icon" href="art/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/png" href="art/favicon.png">
 <script>document.documentElement.classList.add("night")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -137,6 +139,18 @@ html.night .count{background:var(--panel)}
 .chip:hover{transform:translateY(-2px)}
 .chip:active{transform:scale(.94)}
 </style>
+<style>
+.install{display:none;margin:22px auto 0;max-width:1080px}
+.install.on{display:block}
+.install>div{display:flex;align-items:center;gap:14px;background:linear-gradient(160deg,rgba(129,216,208,.12),rgba(255,255,255,.03)),var(--panel);border:1px solid rgba(129,216,208,.3);border-radius:18px;padding:12px 14px}
+.install img{width:48px;height:48px;border-radius:12px;flex:none}
+.install p{margin:0;flex:1;font-size:14px;line-height:1.4;color:var(--soft)}
+.install b{display:block;color:var(--ink);font-size:15px}
+.install button{flex:none;min-height:44px;padding:0 16px;border-radius:99px;border:0;font-weight:700}
+.install .go{background:#81d8d0;color:#07130f}
+.install .no{background:transparent;color:var(--mute);padding:0 8px}
+.ios-share{display:inline-block;width:14px;height:16px;vertical-align:-2px}
+</style>
 <section class="wrap today">
   <div class="note"><small id="noteDate">A note for today</small><p id="noteText"></p><span class="sig" id="noteSig"></span></div>
   <div class="mood"><h2>How are you right now?</h2><p>Tap how you feel and I'll pick the right letter.</p><div class="chips" id="moods"></div></div>
@@ -206,6 +220,12 @@ html.night .count{background:var(--panel)}
 .divider h2 em{color:var(--rose)}
 .divider p{color:var(--soft);margin:10px 0 0;max-width:30em}
 </style>
+<div class="wrap install" id="install"><div>
+  <img src="art/icon-180.png" alt="">
+  <p id="installTxt"></p>
+  <button class="go" id="installGo" type="button" hidden>Add</button>
+  <button class="no" id="installNo" type="button" aria-label="Dismiss">✕</button>
+</div></div>
 <main id="shelves"></main>
 
 
@@ -793,6 +813,23 @@ $("copyBtn").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(txt); $("copyMsg").textContent = "Copied. Now paste it in a text to " + NAME + "."; }
   catch (e) { box.focus(); box.select(); $("copyMsg").textContent = "Selected. Tap Copy from the menu, then paste it in a text."; }
 });
+
+/* installable app: offline + Add to Home Screen */
+try { if ("serviceWorker" in navigator && location.protocol === "https:" && !/claude/.test(location.hostname)) navigator.serviceWorker.register("sw.js"); } catch (e) {}
+{
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  let dismissed = false; try { dismissed = localStorage.getItem("omw-install-hide") === "1"; } catch (e) {}
+  const box = $("install"), txt = $("installTxt"), go = $("installGo");
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const shareIcon = '<svg class="ios-share" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 1v9M3.5 4.5L7 1l3.5 3.5M2 7v7.5h10V7"/></svg>';
+  let promptEvt = null;
+  if (!standalone && !dismissed) {
+    if (ios) { txt.innerHTML = "<b>Keep me on your Home Screen</b>Tap " + shareIcon + " Share, then <b style=\"display:inline\">Add to Home Screen</b>."; box.classList.add("on"); }
+    addEventListener("beforeinstallprompt", e => { e.preventDefault(); promptEvt = e; txt.innerHTML = "<b>Keep me on your Home Screen</b>Opens like an app, even offline."; go.hidden = false; box.classList.add("on"); });
+  }
+  go.addEventListener("click", async () => { if (!promptEvt) return; promptEvt.prompt(); try { await promptEvt.userChoice; } catch (e) {} promptEvt = null; box.classList.remove("on"); });
+  $("installNo").addEventListener("click", () => { box.classList.remove("on"); try { localStorage.setItem("omw-install-hide", "1"); } catch (e) {} });
+}
 
 render();
 }
