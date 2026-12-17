@@ -123,14 +123,20 @@ html.night .count{background:var(--panel)}
 .mood{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 22px 44px -26px var(--shadow)}
 .mood h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:32px;line-height:1.05}
 .mood p{color:var(--mute);font-size:14px;margin:4px 0 14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 12px;border-radius:18px;border:1px solid rgba(255,255,255,.08);background:radial-gradient(80% 70% at 50% 35%,color-mix(in srgb,var(--c) 22%,transparent),transparent 75%),rgba(255,255,255,.03);color:var(--ink);font-size:14px;font-weight:600;line-height:1.2;text-align:center;min-height:118px;transition:transform .2s,border-color .2s,background .2s}
+.mt img{width:68px;height:68px;transition:transform .3s;filter:brightness(1.25) drop-shadow(0 0 6px rgba(227,169,150,.25))}
+.mt:hover{border-color:color-mix(in srgb,var(--c) 60%,transparent)}
+.mt:hover img{transform:scale(1.08) rotate(-3deg)}
+.mt:active{transform:scale(.95)}
+@media(min-width:760px){.mt img{width:76px;height:76px}}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--c);color:#2f221d;font-size:15px;font-weight:600;transition:transform .2s,box-shadow .2s;box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}
 .chip:hover{transform:translateY(-2px)}
 .chip:active{transform:scale(.94)}
 </style>
 <section class="wrap today">
   <div class="note"><small id="noteDate">A note for today</small><p id="noteText"></p><span class="sig" id="noteSig"></span></div>
-  <div class="mood"><h2>How are you right now?</h2><p>Tap one and I'll pick the right letter.</p><div class="chips" id="moods"></div></div>
+  <div class="mood"><h2>How are you right now?</h2><p>Tap how you feel and I'll pick the right letter.</p><div class="chips" id="moods"></div></div>
 </section>
 
 
@@ -322,15 +328,15 @@ const SHELVES = [
 ];
 
 const MOODS = [
-  { label: "Tired",           color: "#9fe0d8", ids: ["shift","nosleep","sick","break","dayoff","truck"] },
-  { label: "Sad",             color: "#c3baf0", ids: ["enough","cried","lonely","alone","ugly"] },
-  { label: "Missing you",     color: "#f7b8b0", ids: ["aotearoa","distance","voice","hug","annoying","reminds","photos","callasleep","hair"] },
-  { label: "Stressed",        color: "#ffbf96", ids: ["wrong","rude","snapped","giveup","dean","students","beforework"] },
-  { label: "Can't sleep",     color: "#b6c8f2", ids: ["2am","dream","overthink","storm","quiet","sleepy","hot"] },
-  { label: "Hungry",          color: "#ffd98a", ids: ["coffee","homefood","sweet","food","comfort"] },
-  { label: "Happy",           color: "#ffe28a", ids: ["good","proud","noreason","deanclap","squash","jazz"] },
-  { label: "Bored",           color: "#fff3dd", ids: ["bored","laugh","thinking","socks","howwemet"] },
-  { label: "Unsure about us", color: "#f2c6de", ids: ["doubt","future","fight"] }
+  { label: "Tired", icon: "tired",           color: "#9fe0d8", ids: ["shift","nosleep","sick","break","dayoff","truck"] },
+  { label: "Sad", icon: "sad",             color: "#c3baf0", ids: ["enough","cried","lonely","alone","ugly"] },
+  { label: "Missing you", icon: "miss",     color: "#f7b8b0", ids: ["aotearoa","distance","voice","hug","annoying","reminds","photos","callasleep","hair"] },
+  { label: "Stressed", icon: "stressed",        color: "#ffbf96", ids: ["wrong","rude","snapped","giveup","dean","students","beforework"] },
+  { label: "Can't sleep", icon: "sleep",     color: "#b6c8f2", ids: ["2am","dream","overthink","storm","quiet","sleepy","hot"] },
+  { label: "Hungry", icon: "hungry",          color: "#ffd98a", ids: ["coffee","homefood","sweet","food","comfort"] },
+  { label: "Happy", icon: "happy",           color: "#ffe28a", ids: ["good","proud","noreason","deanclap","squash","jazz"] },
+  { label: "Bored", icon: "bored",           color: "#fff3dd", ids: ["bored","laugh","thinking","socks","howwemet"] },
+  { label: "Unsure about us", icon: "unsure", color: "#f2c6de", ids: ["doubt","future","fight"] }
 ];
 
 const LETTERS = [
@@ -607,7 +613,7 @@ $("noteSig").textContent = SIGN_OFF;
   if (v) { const days = Math.round((v - today()) / 864e5);
     if (days >= 0) { $("count").classList.add("on"); $("countNum").textContent = days === 0 ? "♡" : days;
       $("countTxt").textContent = days === 0 ? "Today's the day. I'm on my way." : (days === 1 ? "day" : "days") + " until I see you"; } } }
-$("moods").innerHTML = MOODS.map((m, i) => `<button class="chip" type="button" data-mood="${i}" style="--c:${esc(m.color)}">${esc(m.label)}</button>`).join("");
+$("moods").innerHTML = MOODS.map((m, i) => `<button class="mt" type="button" data-mood="${i}" style="--c:${esc(m.color)}"><img src="art/mood-${esc(m.icon)}.webp" alt="" aria-hidden="true"><span>${esc(m.label)}</span></button>`).join("");
 
 /* shelves */
 function slotHTML(l, s) {
