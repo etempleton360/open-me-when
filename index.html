@@ -49,20 +49,25 @@ html.night .nav button{background:var(--panel2);border-color:var(--line)}
 @keyframes rise{0%{transform:translateY(0);opacity:0}12%{opacity:.9}100%{transform:translateY(-115vh) translateX(26px);opacity:0}}
 .hgrid{position:relative;display:grid;gap:26px;align-items:center}
 @media(min-width:860px){.hgrid{grid-template-columns:1fr 1fr}}
-.stack{position:relative;height:clamp(220px,60vw,330px);max-width:440px;width:100%;margin:0 auto}
+.stack{position:relative;height:clamp(280px,78vw,420px);max-width:440px;width:100%;margin:0 auto;display:flex;justify-content:center}
+.stack .fw{position:relative;height:100%;animation:sway 9s ease-in-out infinite;transform-origin:70% 100%}
+.stack .fern{position:relative;height:100%;width:auto;filter:brightness(1.35) drop-shadow(0 0 6px rgba(227,169,150,.35))}
+.stack .fglow{position:absolute;left:-6%;top:-6%;width:64%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(242,191,174,.3),transparent 62%)}
+@keyframes sway{50%{transform:rotate(1.6deg)}}
 .stack .envl{position:absolute;width:72%;left:14%;animation:bob 6s ease-in-out infinite}
 .stack .envl:nth-child(2){--p:#ffd98a;top:2%;transform:rotate(-13deg) translateX(-14%);animation-delay:-2s}
 .stack .envl:nth-child(3){--p:#f7b8b0;top:12%;transform:rotate(9deg) translateX(14%);animation-delay:-4s}
 .stack .envl:nth-child(4){--p:#fffaf2;top:24%;transform:rotate(-2deg)}
 @keyframes bob{50%{translate:0 -10px}}
 .strand{position:absolute;left:4%;right:4%;bottom:-2%;height:60px;pointer-events:none}
-.korubig{position:absolute;right:-28px;bottom:70px;width:min(46vw,230px);opacity:.38;pointer-events:none}
-.korubig path,.korubig circle{stroke:#f2bfae}
-.shead .k{display:inline-block;width:22px;height:30px;margin-right:10px;vertical-align:middle;position:relative;top:-4px}
+.korubig{position:absolute;right:-60px;bottom:-30px;width:min(62vw,330px);opacity:.6;pointer-events:none}
+.korubig img{display:block;width:100%;height:auto}
+@media(min-width:860px){.korubig{right:2%;bottom:-40px;width:340px;opacity:.75}}
+.shead .k{display:inline-block;width:20px;height:31px;margin-right:10px;vertical-align:middle;position:relative;top:-4px}
 .reo{margin:8px 0 0!important;font-size:14px;color:var(--soft)!important}
 .reo i{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;font-weight:600;color:#81d8d0;font-style:italic;margin-right:4px}
-.pk{position:absolute;right:14px;top:22px;width:64px;opacity:.22;pointer-events:none}
-.pk path,.pk circle{stroke:#a8665a}
+.pk{position:absolute;right:16px;top:24px;width:44px;opacity:.35;pointer-events:none}
+.pk img{display:block;width:100%;height:auto}
 .kicker{display:inline-block;background:rgba(255,255,255,.55);color:var(--heroInk);font-size:14px;font-weight:600;padding:6px 14px;border-radius:99px;margin:0 0 14px}
 html.night .kicker{background:rgba(129,216,208,.15)}
 .hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(58px,17vw,108px);line-height:.9;letter-spacing:-.01em}
@@ -89,7 +94,7 @@ html.night .count{background:var(--panel)}
 </style>
 <header class="hero">
   <div class="pearls" id="pearls" aria-hidden="true"></div>
-  <div class="korubig" id="koruHero" aria-hidden="true"></div>
+  
   <div class="wrap hgrid">
     <div class="stack" id="stack" aria-hidden="true"></div>
     <div>
@@ -254,7 +259,7 @@ html.night .ov{background:rgba(6,16,17,.88)}
     </div>
     <div class="sheet" id="sheet">
       <article class="paper">
-        <span class="pk" id="paperKoru" aria-hidden="true"></span>
+        <span class="pk" aria-hidden="true"><img src="art/koru.webp" alt=""></span>
         <p class="cat"><i></i><span id="pCat"></span></p>
         <h2 id="pTitle"></h2>
         <div class="body" id="pBody"></div>
@@ -575,23 +580,12 @@ const today = () => { const d = new Date(); return new Date(d.getFullYear(), d.g
 const isLocked = l => { const d = parseDay(l.unlock); return !!d && d > today(); };
 const fmt = d => d.toLocaleDateString(undefined, {month: "short", day: "numeric"});
 
-/* koru: an unfurling fern frond, drawn as a line */
-function koru(cls) {
-  const cx = 50, cy = 42, pts = [];
-  for (let i = 0; i <= 90; i++) { const t = i / 90, th = -3.1 * Math.PI + t * 3.1 * Math.PI, r = 3 + 30 * Math.pow(t, 1.15);
-    pts.push((cx + r * Math.cos(th)).toFixed(1) + " " + (cy + r * Math.sin(th)).toFixed(1)); }
-  const end = [cx + 33, cy];
-  const d = "M" + pts.join(" L") + ` C ${end[0] + 4} ${cy + 40}, ${cx + 10} ${cy + 70}, ${cx - 14} ${cy + 96}`;
-  return `<svg class="${cls || ""}" viewBox="0 0 100 140" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}" stroke-width="3.2"/><circle cx="${cx}" cy="${cy}" r="3.6" stroke-width="3"/></svg>`;
-}
-const koruDot = c => koru().replace('<svg class=""', `<svg class="k" style="stroke:${c}"`).replace(/stroke-width="3.2"/, 'stroke-width="6"').replace(/stroke-width="3"/, 'stroke-width="5"');
-$("koruHero").innerHTML = koru();
-$("paperKoru").innerHTML = koru();
+const koruDot = () => `<img class="k" src="art/koru.webp" alt="" aria-hidden="true">`;
 
 /* static bits */
 $("pearls").innerHTML = Array.from({length: 18}, (_, i) => { const s = 6 + (i * 5) % 12;
   return `<span style="left:${(i * 37 + 7) % 100}%;width:${s}px;height:${s}px;animation-duration:${11 + (i * 7) % 10}s;animation-delay:-${(i * 3.3) % 16}s"></span>`; }).join("");
-$("stack").innerHTML = `<div style="position:absolute;inset:0"></div>` + `<div class="envl"><span class="wax">${HEART}</span></div>`.repeat(3);
+$("stack").innerHTML = `<span class="fw"><span class="fglow"></span><img class="fern" src="art/fern.webp" alt=""></span>`;
 $("stageWax").innerHTML = HEART;
 $("sparks").innerHTML = Array.from({length: 20}, (_, i) => { const a = i / 20 * Math.PI * 2, r = 70 + (i % 3) * 26; return `<i style="--dx:${(Math.cos(a) * r).toFixed(1)}px;--dy:${(Math.sin(a) * r).toFixed(1)}px"></i>`; }).join("");
 $("footSig").textContent = SIGN_OFF;
@@ -619,7 +613,7 @@ function slotHTML(l, s) {
 }
 function shelfWrap(key, name, dot, note, inner, reo, mean) {
   return `<section class="wrap shelf">
-    <div class="shead"><div><h2 class="h2">${koruDot(dot)}${esc(name)}</h2>${reo ? `<p class="reo"><i>${esc(reo)}</i>${esc(mean)}</p>` : ""}<p>${esc(note)}</p></div>
+    <div class="shead"><div><h2 class="h2">${koruDot()}${esc(name)}</h2>${reo ? `<p class="reo"><i>${esc(reo)}</i>${esc(mean)}</p>` : ""}<p>${esc(note)}</p></div>
       <div class="nav"><button type="button" data-scroll="${key}" data-dir="-1" aria-label="Previous">${ARROW(0)}</button><button type="button" data-scroll="${key}" data-dir="1" aria-label="Next">${ARROW(1)}</button></div></div>
     <div class="track" id="t-${key}">${inner}</div></section>`;
 }
