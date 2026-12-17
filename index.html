@@ -567,7 +567,8 @@ const GIFT = {
 };
 /* ===================================================================== */
 
-const KEY = "openmewhen-v2", FKEY = "openmewhen-favs-v2", RKEY = "openmewhen-reply";
+const KEY = "openmewhen-v3", FKEY = "openmewhen-favs-v3", RKEY = "openmewhen-reply";
+if (location.hash === "#reset") { try { localStorage.removeItem("openmewhen-v3"); localStorage.removeItem("openmewhen-favs-v3"); } catch (e) {} history.replaceState(null, "", location.pathname); }
 const load = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
 const store = (k, v) => { try { localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v)); } catch (e) {} };
 let seen = load(KEY), favs = load(FKEY);
