@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open Me When</title>
+<meta name="claude:search" content="A personal Open Me When app of sealed love letters and short videos on bright themed shelves, with a mood picker, a daily note, a countdown, favorites, date-locked envelopes, a things-I-know-about-you section and a write-back box. Tapping an envelope breaks a rose-gold seal and unfolds the letter. Robin's-egg blue, rose gold and pearl design that softens into a night mode after dark.">
+<meta name="theme-color" content="#81d8d0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>{const h=new Date().getHours(),t=document.documentElement.getAttribute("data-theme");if(t==="dark"||(t!=="light"&&(h>=21||h<6)))document.documentElement.classList.add("night")}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Instrument+Sans:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbf8f3;--hero:#81d8d0;--hero2:#a9e6df;--heroInk:#123b3a;--panel:#fff;--panel2:#f4efe8;--line:#e8dfd3;--ink:#3a2a24;--soft:#6b5a52;--mute:#94867d;--rose:#c98b7a;--rose2:#e8b4a3;--paper:#fffdf8;--pink:#3a2a24;--btn:#3a2a24;--btnInk:#fff;--shadow:rgba(58,42,36,.28)}
+html.night{color-scheme:dark;--bg:#0f2223;--hero:#123b3a;--hero2:#18504d;--heroInk:#e9f8f6;--panel:#163032;--panel2:#1c3a3c;--line:#27494b;--ink:#eef7f5;--soft:#b9d1ce;--mute:#85a3a0;--paper:#f4ede2;--btn:#81d8d0;--btnInk:#0f2223;--shadow:rgba(0,0,0,.55)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;transition:background .4s}
+h1,h2,h3{font-weight:400;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+.h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(32px,8.5vw,44px);line-height:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.envl{--p:#fff;position:relative;background:var(--p);border-radius:16px;aspect-ratio:7/5;box-shadow:0 18px 36px -14px var(--shadow),inset 0 0 0 1px rgba(255,255,255,.4);overflow:hidden;color:#2f221d}
+.envl::after{content:"";position:absolute;inset:0;background:var(--p);filter:brightness(.95);clip-path:polygon(0 100%,50% 44%,100% 100%)}
+.envl::before{content:"";position:absolute;inset:0;background:var(--p);filter:brightness(.9);clip-path:polygon(0 0,100% 0,50% 56%);z-index:1}
+.wax{position:absolute;left:50%;top:56%;width:42px;height:42px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 32% 28%,#fbe0d6,#dca08f 45%,#a8665a);box-shadow:0 3px 8px rgba(80,40,30,.35),inset 0 -2px 4px rgba(80,30,20,.3);z-index:2;display:grid;place-items:center;transition:transform .35s,opacity .35s}
+.wax::before{content:"";position:absolute;inset:-3px;border-radius:50%;background:inherit;z-index:-1;clip-path:polygon(50% 0,62% 6%,76% 3%,82% 16%,96% 22%,94% 38%,100% 50%,94% 62%,97% 78%,83% 84%,77% 97%,62% 94%,50% 100%,38% 94%,23% 97%,17% 84%,3% 78%,6% 62%,0 50%,6% 38%,4% 22%,17% 16%,24% 3%,38% 6%)}
+.wax svg{width:16px;height:16px;fill:rgba(255,255,255,.75)}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;color:var(--heroInk);background:radial-gradient(90% 60% at 80% 10%,rgba(255,255,255,.55),transparent 60%),linear-gradient(170deg,var(--hero2),var(--hero) 60%);padding:calc(40px + env(safe-area-inset-top)) 0 64px;border-radius:0 0 36px 36px}
+html.night .hero{background:radial-gradient(90% 60% at 80% 10%,rgba(129,216,208,.18),transparent 60%),linear-gradient(170deg,var(--hero2),var(--hero) 60%)}
+.pearls span{position:absolute;bottom:-20px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff,#f3ece4 45%,#d9cfc4);box-shadow:0 2px 6px rgba(0,0,0,.12);opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}12%{opacity:.9}100%{transform:translateY(-115vh) translateX(26px);opacity:0}}
+.hgrid{position:relative;display:grid;gap:26px;align-items:center}
+@media(min-width:860px){.hgrid{grid-template-columns:1fr 1fr}}
+.stack{position:relative;height:clamp(220px,60vw,330px);max-width:440px;width:100%;margin:0 auto}
+.stack .envl{position:absolute;width:72%;left:14%;animation:bob 6s ease-in-out infinite}
+.stack .envl:nth-child(2){--p:#ffd98a;top:2%;transform:rotate(-13deg) translateX(-14%);animation-delay:-2s}
+.stack .envl:nth-child(3){--p:#f7b8b0;top:12%;transform:rotate(9deg) translateX(14%);animation-delay:-4s}
+.stack .envl:nth-child(4){--p:#fffaf2;top:24%;transform:rotate(-2deg)}
+@keyframes bob{50%{translate:0 -10px}}
+.strand{position:absolute;left:4%;right:4%;bottom:-2%;height:60px;pointer-events:none}
+.kicker{display:inline-block;background:rgba(255,255,255,.55);color:var(--heroInk);font-size:14px;font-weight:600;padding:6px 14px;border-radius:99px;margin:0 0 14px}
+html.night .kicker{background:rgba(129,216,208,.15)}
+.hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(58px,17vw,108px);line-height:.9;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:#fff;text-shadow:0 2px 0 rgba(201,139,122,.55)}
+html.night .hero h1 em{color:#81d8d0;text-shadow:none}
+.lede{font-size:18px;max-width:28em;margin:16px 0 24px;opacity:.85}
+.hrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.surprise{min-height:54px;padding:0 26px;border-radius:999px;border:0;background:var(--btn);color:var(--btnInk);font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:10px;box-shadow:0 12px 26px -10px rgba(40,25,20,.6);transition:transform .2s}
+.surprise:active{transform:scale(.95)}
+.surprise svg{width:18px;height:18px}
+.ring{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.5);padding:6px 16px 6px 6px;border-radius:99px}
+html.night .ring{background:rgba(255,255,255,.06)}
+.ring svg{width:46px;height:46px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5}
+.ring .t{stroke:rgba(18,59,58,.15)}.ring .f{stroke:var(--rose);stroke-linecap:round;transition:stroke-dashoffset .8s ease}
+html.night .ring .t{stroke:rgba(255,255,255,.12)}
+.ring b{display:block;font-size:17px;font-weight:700;line-height:1.1}
+.ring small{font-size:12px;opacity:.75}
+.count{display:none;margin-top:20px;align-items:center;gap:14px;padding:12px 18px;border-radius:18px;background:#fff;color:var(--ink);width:max-content;max-width:100%;box-shadow:0 12px 30px -14px rgba(0,0,0,.35)}
+html.night .count{background:var(--panel)}
+.count.on{display:flex}
+.count b{font-family:"Cormorant Garamond",Georgia,serif;font-size:44px;line-height:1;color:var(--rose);font-weight:600}
+.count span{color:var(--soft);font-size:15px;line-height:1.3}
+</style>
+<header class="hero">
+  <div class="pearls" id="pearls" aria-hidden="true"></div>
+  <div class="wrap hgrid">
+    <div class="stack" id="stack" aria-hidden="true"></div>
+    <div>
+      <p class="kicker">Just for you, Viv</p>
+      <h1>Open Me <em>When…</em></h1>
+      <p class="lede">Letters and little videos for whatever today turns out to be. Pick the one that fits, or let me pick for you.</p>
+      <div class="hrow">
+        <button class="surprise" id="surprise" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 1.8 1.8.7-1.8.7L19 22l-.7-1.8-1.8-.7 1.8-.7z"/></svg>Surprise me</button>
+        <div class="ring" aria-live="polite">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="27"/><circle class="f" id="ringFill" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="169.6"/></svg>
+          <div><b id="ringNum">0</b><small id="ringLbl">letters opened</small></div>
+        </div>
+      </div>
+      <div class="count" id="count"><b id="countNum"></b><span id="countTxt"></span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.today{margin-top:-30px;margin-bottom:8px;position:relative;display:grid;gap:16px}
+@media(min-width:760px){.today{grid-template-columns:1fr 1.35fr}}
+.note{background:var(--paper);color:var(--pink);border-radius:20px;padding:22px 22px 18px;box-shadow:0 22px 44px -20px var(--shadow);transform:rotate(-.8deg);border-top:6px solid var(--rose2)}
+.note small{font-size:13px;font-weight:600;color:#9a8b80}
+.note p{font-family:"Newsreader",Georgia,serif;font-size:22px;line-height:1.38;margin:8px 0 6px}
+.note .sig{font-family:"Caveat",cursive;font-size:28px;color:var(--rose)}
+.mood{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 22px 44px -26px var(--shadow)}
+.mood h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:32px;line-height:1.05}
+.mood p{color:var(--mute);font-size:14px;margin:4px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--c);color:#2f221d;font-size:15px;font-weight:600;transition:transform .2s,box-shadow .2s;box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}
+.chip:hover{transform:translateY(-2px)}
+.chip:active{transform:scale(.94)}
+</style>
+<section class="wrap today">
+  <div class="note"><small id="noteDate">A note for today</small><p id="noteText"></p><span class="sig" id="noteSig"></span></div>
+  <div class="mood"><h2>How are you right now?</h2><p>Tap one and I'll pick the right letter.</p><div class="chips" id="moods"></div></div>
+</section>
+
+
+<style>
+.shelf{padding-top:44px;padding-bottom:4px}
+.shead{display:flex;align-items:flex-end;gap:12px;margin-bottom:16px}
+.shead div{flex:1}
+.shead p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:10px;vertical-align:middle;position:relative;top:-4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.nav{display:none;gap:8px}
+@media(min-width:700px){.nav{display:flex}}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center}
+.nav svg{width:16px;height:16px;stroke:var(--soft)}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 30px;margin:0 -20px;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slot{flex:none;width:min(76vw,300px);scroll-snap-align:start;scroll-margin-left:20px;text-align:left;background:none;border:0;padding:0;transition:transform .25s}
+.slot:hover{transform:translateY(-3px) rotate(-.5deg)}
+.slot:active{transform:scale(.97)}
+.slot .envl{width:100%}
+.slot .txt{position:absolute;left:0;right:0;bottom:0;padding:0 16px 14px;z-index:3}
+.slot .txt span{display:block;font-size:12px;font-weight:700;opacity:.55;margin-bottom:2px}
+.slot .txt b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:19px;line-height:1.18}
+.slot .wax{top:40%}
+.tag{position:absolute;top:10px;right:12px;z-index:3;font-size:12px;font-weight:700;color:#2f221d;background:rgba(255,255,255,.75);padding:3px 9px;border-radius:99px;display:none}
+.slot.done .tag.o,.slot.locked .tag.l{display:block}
+.fav{position:absolute;top:10px;left:12px;z-index:3;width:22px;height:22px;display:none}
+.fav svg{width:100%;height:100%;fill:#c0566a}
+.slot.faved .fav{display:block}
+.slot.done .wax{opacity:0;transform:translate(-50%,-50%) scale(.5)}
+.slot.done .envl::before{clip-path:polygon(0 0,100% 0,50% 14%);filter:brightness(.85)}
+.slot.locked .wax{background:radial-gradient(circle at 34% 30%,#f2f2f2,#bdbdbd 55%,#8c8c8c)}
+.slot.locked .envl{filter:saturate(.45)}
+.slot.vid{width:min(78vw,330px)}
+.vtile{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:radial-gradient(90% 90% at 100% 0%,rgba(255,255,255,.45),transparent 60%),linear-gradient(140deg,var(--a),var(--b));box-shadow:0 18px 36px -14px var(--shadow);color:#22312f}
+.vtile .play{position:absolute;left:18px;top:18px;width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
+.vtile .play svg{width:20px;height:20px;fill:#3a2a24;margin-left:3px}
+.vtile.soon{filter:saturate(.35) brightness(1.02)}
+.vtile.soon .play{background:rgba(255,255,255,.6)}
+.vtile .vt{position:absolute;left:18px;right:18px;bottom:16px}
+.vtile .vt span{display:inline-block;font-size:12px;font-weight:700;background:rgba(255,255,255,.7);padding:2px 9px;border-radius:99px;margin-bottom:6px}
+.vtile .vt b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:21px;line-height:1.2}
+.vtile .ring2{position:absolute;right:-34px;top:-34px;width:150px;height:150px;border-radius:50%;border:2px dashed rgba(255,255,255,.45)}
+.slot.vid.done .vt span::after{content:" · watched"}
+.divider{padding-top:72px}
+.divider h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(48px,13vw,80px);line-height:.95}
+.divider h2 em{color:var(--rose)}
+.divider p{color:var(--soft);margin:10px 0 0;max-width:30em}
+</style>
+<main id="shelves"></main>
+
+
+<style>
+.reply{margin:64px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 22px 44px -26px var(--shadow)}
+.reply p{color:var(--mute);font-size:14px;margin:6px 0 14px}
+.reply textarea{width:100%;min-height:150px;resize:vertical;border-radius:16px;border:1px solid var(--line);background:var(--paper);color:var(--pink);font:18px/1.6 "Newsreader",Georgia,serif;padding:16px}
+.reply .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.reply button{min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--btn);color:var(--btnInk);font-weight:700}
+.reply .msg{color:var(--soft);font-size:14px}
+footer{padding:50px 0 calc(60px + env(safe-area-inset-bottom));text-align:center;color:var(--mute);font-size:14px}
+footer .sig{font-family:"Caveat",cursive;font-size:32px;color:var(--rose);display:block;margin-top:4px}
+</style>
+<section class="wrap"><div class="reply">
+  <h2 class="h2">Write back to Eddie</h2>
+  <p>Say whatever you want. Tap Copy, then paste it into a text to me. It stays saved here until you clear it.</p>
+  <label for="replyBox" style="position:absolute;left:-9999px">Your message to Eddie</label>
+  <textarea id="replyBox" placeholder="Dear Eddie…"></textarea>
+  <div class="row"><button id="copyBtn" type="button">Copy my message</button><span class="msg" id="copyMsg" aria-live="polite"></span></div>
+</div></section>
+<footer class="wrap">Every one of these was written with you in mind.<span class="sig" id="footSig"></span></footer>
+
+<style>
+.ov{position:fixed;inset:0;z-index:20;background:rgba(18,59,58,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .35s ease;overflow-y:auto;overscroll-behavior:contain}
+html.night .ov{background:rgba(6,16,17,.88)}
+.ov.on{opacity:1;pointer-events:auto}
+.x{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:22;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#3a2a24;display:grid;place-items:center;box-shadow:0 6px 16px -6px rgba(0,0,0,.4)}
+.x svg{width:16px;height:16px;stroke:#3a2a24}
+.scene{min-height:100%;display:grid;place-items:center;padding:24px 18px}
+.stage{grid-area:1/1;position:relative;width:min(340px,84vw);aspect-ratio:7/5;perspective:1000px;transition:opacity .5s ease,transform .5s ease}
+.st-back{position:absolute;inset:0;border-radius:16px;background:var(--p);filter:brightness(.82)}
+.st-paper{position:absolute;left:6%;right:6%;top:7%;height:86%;border-radius:6px;background:#fffdf8;z-index:2;transition:transform .8s cubic-bezier(.2,.8,.2,1) .55s;box-shadow:0 -4px 12px rgba(0,0,0,.12)}
+.st-paper i{position:absolute;left:14%;height:3px;border-radius:3px;background:#e7ddd0}
+.st-front{position:absolute;inset:0;border-radius:16px;background:var(--p);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:3;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.st-flap{position:absolute;left:0;right:0;top:0;height:58%;background:var(--p);filter:brightness(.9);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:4;transition:transform .6s ease,z-index 0s .3s;border-radius:16px 16px 0 0}
+.stage .wax{top:56%;z-index:5;width:50px;height:50px}
+.stage .wax svg{width:20px;height:20px}
+.sparks{position:absolute;left:50%;top:56%;z-index:6;pointer-events:none}
+.sparks i{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;opacity:0}
+.sparks i:nth-child(3n){background:#fff}.sparks i:nth-child(3n+1){background:#e8b4a3}.sparks i:nth-child(3n+2){background:#81d8d0}
+.stage.crack .sparks i{animation:burst .95s ease-out forwards}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
+.stage.crack .wax{transform:translate(-50%,-50%) scale(1.3);opacity:0;transition:transform .4s ease,opacity .4s ease}
+.stage.open .st-flap{transform:rotateX(180deg);z-index:1}
+.stage.open .st-paper{transform:translateY(-52%)}
+.scene.read .stage{opacity:0;transform:translateY(60px) scale(.9);pointer-events:none}
+.scene.read{place-items:start center}
+.sheet{grid-area:1/1;width:100%;max-width:620px;margin:60px 0 30px;opacity:0;transform:translateY(40px) scale(.98);transition:opacity .6s ease .1s,transform .6s cubic-bezier(.2,.8,.2,1) .1s;visibility:hidden}
+.scene.read .sheet{opacity:1;transform:none;visibility:visible}
+.paper{background:var(--paper) repeating-linear-gradient(transparent 0 31px,rgba(120,100,70,.07) 31px 32px);color:var(--pink);border-radius:10px;padding:38px 26px 30px;box-shadow:0 30px 70px rgba(0,0,0,.35);position:relative;overflow:hidden}
+.paper::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--p)}
+.paper .cat{font-size:13px;font-weight:700;color:#9a8b80;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.paper .cat i{width:10px;height:10px;border-radius:50%;background:var(--p);filter:brightness(.85)}
+.paper h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(32px,8.5vw,42px);line-height:1.02;margin-bottom:22px}
+.paper .body{font-family:"Newsreader",Georgia,serif;font-size:19px;line-height:1.7;white-space:pre-line}
+.paper .body::first-letter{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:3.2em;float:left;line-height:.85;margin:6px 8px 0 0;color:var(--rose)}
+.paper .sig{font-family:"Caveat",cursive;font-size:36px;color:var(--rose);margin:18px 0 0;line-height:1}
+.vframe{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#141414;margin-top:26px}
+.vframe iframe,.vframe video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.ylink{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;border-radius:12px;background:#3a2a24;color:#fff;text-decoration:none;font-weight:600;margin-top:12px}
+.ylink svg{width:16px;height:16px;fill:currentColor}
+.soonbox{margin-top:22px;padding:18px;border-radius:12px;border:2px dashed #e1d4c4;color:#7d7264;font-size:15px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.acts button{flex:1 1 140px;min-height:52px;border-radius:16px;font-weight:700;font-size:16px;border:0}
+.acts .a1{background:#81d8d0;color:#123b3a}
+.acts .a2{background:rgba(255,255,255,.92);color:#3a2a24}
+.acts .a3.on{background:#f7c9cf;color:#8a2c3c}
+</style>
+<div class="ov" id="ov" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+  <button class="x" id="xBtn" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="scene" id="scene">
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="st-back"></div>
+      <div class="st-paper"><i style="top:20%;right:14%"></i><i style="top:30%;right:30%"></i><i style="top:40%;right:20%"></i></div>
+      <div class="st-front"></div><div class="st-flap"></div>
+      <span class="wax" id="stageWax"></span>
+      <div class="sparks" id="sparks"></div>
+    </div>
+    <div class="sheet" id="sheet">
+      <article class="paper">
+        <p class="cat"><i></i><span id="pCat"></span></p>
+        <h2 id="pTitle"></h2>
+        <div class="body" id="pBody"></div>
+        <div id="pVideo"></div>
+        <p class="sig" id="pSig"></p>
+      </article>
+      <div class="acts">
+        <button class="a1" id="another" type="button">Open another</button>
+        <button class="a2 a3" id="favBtn" type="button"></button>
+        <button class="a2" id="fold" type="button">Fold it back up</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+/* =====================================================================
+   EVERYTHING YOU EDIT IS IN THIS BLOCK.
+
+   LETTERS
+   - "letter": the text. A blank line starts a new paragraph.
+   - "youtubeId": optional Unlisted YouTube ID (after "watch?v=").
+   - "file": optional .mp4 inside the app, e.g. "videos/2am.mp4".
+     (Send Claude the .mp4 and it will add it for you.)
+   - "unlock": optional date "YYYY-MM-DD". The envelope stays locked
+     until that day (birthday, anniversary…). "" = open anytime.
+   - Add letters by copying any { ... } block. "cat" must match a shelf
+     id. Every "id" must be different.
+
+   VIDEOS — same "youtubeId" / "file" fields. Anything still empty or
+   set to YOUR_... shows her "Coming soon" instead of looking broken.
+
+   NEXT_VISIT — "YYYY-MM-DD" shows a countdown at the top. "" hides it.
+
+   The page switches to a softer night look from 9 PM to 6 AM.
+   ===================================================================== */
+const NAME = "Eddie";
+const SIGN_OFF = "— Eddie";
+const NEXT_VISIT = "";
+
+const SHELVES = [
+  { id: "hard",    name: "For the hard days",   note: "When today took more than it gave.",    paper: "#9fe0d8" },
+  { id: "miss",    name: "When you miss me",    note: "For the miles in between.",             paper: "#f7b8b0" },
+  { id: "night",   name: "Late at night",       note: "One earbud in, lights low.",             paper: "#c3baf0" },
+  { id: "treats",  name: "Treat yourself",      note: "Coffee, cake, and everything you love.", paper: "#ffd98a" },
+  { id: "because", name: "Just because",        note: "No reason needed.",                      paper: "#fff3dd" },
+  { id: "happy",   name: "For the good days",   note: "So I can celebrate with you.",           paper: "#ffbf96" },
+  { id: "us",      name: "Us, and what's next", note: "For thinking about where we're going.",  paper: "#f2c6de" },
+  { id: "special", name: "Special days",        note: "Some of these wait for their day.",      paper: "#e6b6a4" }
+];
+
+const MOODS = [
+  { label: "Tired",           color: "#9fe0d8", ids: ["shift","nosleep","sick","break","dayoff","truck"] },
+  { label: "Sad",             color: "#c3baf0", ids: ["enough","cried","lonely","alone","ugly"] },
+  { label: "Missing you",     color: "#f7b8b0", ids: ["distance","voice","hug","annoying","reminds","photos","callasleep","hair"] },
+  { label: "Stressed",        color: "#ffbf96", ids: ["wrong","rude","snapped","giveup","dean","students","beforework"] },
+  { label: "Can't sleep",     color: "#b6c8f2", ids: ["2am","dream","overthink","storm","quiet","sleepy","hot"] },
+  { label: "Hungry",          color: "#ffd98a", ids: ["coffee","homefood","sweet","food","comfort"] },
+  { label: "Happy",           color: "#ffe28a", ids: ["good","proud","noreason","deanclap","squash","jazz"] },
+  { label: "Bored",           color: "#fff3dd", ids: ["bored","laugh","thinking","socks","howwemet"] },
+  { label: "Unsure about us", color: "#f2c6de", ids: ["doubt","future","fight"] }
+];
+
+const LETTERS = [
+  /* ---------- hard days ---------- */
+  { id: "shift", cat: "hard", title: "When you just survived a brutal shift",
+    letter: "Hey you.\n\nShoes off. Bag down. Whatever happened today stays there. You don't owe it another thought tonight.\n\nDrink some water, eat something real (a McChicken with extra mayo, pickles and lettuce counts), then go be horizontal somewhere.\n\nYou got through it. That counts, even on the days it doesn't feel like enough. I'm proud of you." },
+  { id: "dean", cat: "hard", title: "When Dean is testing every ounce of your patience",
+    letter: "Okay. Breathe in. Breathe out.\n\nHe's two, he's loud, and he's testing every limit he can find, because that's his job right now. He does it because he knows you're safe.\n\nRemember he's also the boy who claps his hands at everything and loves life with his whole chest. That's because of you.\n\nTake three minutes. You're doing an amazing job, even today. Especially today." },
+  { id: "students", cat: "hard", title: "When your students drove you up the wall",
+    letter: "Science teacher problems: a room full of kids who think gravity is optional.\n\nHere's the thing nobody tells you enough. Some of those kids are going to remember you for the rest of their lives as the teacher who made them think the world was interesting.\n\nThat's real impact. Now go sit down and let somebody else explain photosynthesis for once." },
+  { id: "enough", cat: "hard", title: "When you feel like you're not enough",
+    letter: "I need you to hear this from me, since your brain isn't saying it right now.\n\nYou are enough. Not when you finish the list. Not when you've fixed everything. Right now, exactly as tired and messy as you are.\n\nYou have the kindest heart of anyone I know. I don't love some polished version of you. I love you. This one." },
+  { id: "wrong", cat: "hard", title: "When everything goes wrong at once",
+    letter: "Some days just pile on. One thing, then another, then the thing you didn't see coming.\n\nYou don't have to fix all of it tonight. Pick the one thing that actually matters and let the rest wait.\n\nIf all you can manage today is getting to bed, that's a win. Tomorrow gets a fresh start." },
+  { id: "cried", cat: "hard", title: "When you cried today and don't want to talk about it",
+    letter: "You don't have to talk about it. Not to me, not to anyone.\n\nI'm not going to ask what happened. I just want you to know crying isn't weakness. It's what happens when you've been strong for too long.\n\nWash your face, get under a blanket, and let today be over. I've got you, even from here." },
+  { id: "rude", cat: "hard", title: "When someone was rude to you",
+    letter: "First of all: they were wrong, and I'm on your side. Automatically. No questions.\n\nSecond: you're allowed to be annoyed for exactly as long as you want, and then you're allowed to let it go, because they don't get to live in your head for free.\n\nThird: you handled it with more grace than I would have. By a lot." },
+  { id: "sick", cat: "hard", title: "When you're sick and stuck in bed",
+    letter: "I hate that I can't bring you soup and fuss over you, so pretend I'm doing it.\n\nPlain udon, no meat. Or a big bowl of clam chowder. Or pho. Your call, I'd bring all three.\n\nFluids, rest, something mindless on TV. If it gets worse, call your doctor, then call me. Feel better, Sayang." },
+  { id: "alone", cat: "hard", title: "When you feel like you're doing it all alone",
+    letter: "I know it feels that way. You're carrying a lot, and most of it nobody sees.\n\nI see it. The early mornings, the patience, the stuff you handle so nobody else has to.\n\nYou're not alone in this. I'm in your corner every single day, even when I'm far. Lean on me. That's what I'm here for." },
+  { id: "snapped", cat: "hard", title: "When you snapped at someone and feel guilty",
+    letter: "Hey. You're human. You were tired and stretched thin, and it came out sideways.\n\nIf it needs an apology, give one, and then let it go. You don't have to keep punishing yourself.\n\nOne rough moment doesn't change who you are. And who you are is someone with a heart so kind it amazes me." },
+  { id: "giveup", cat: "hard", title: "When you feel like giving up on something",
+    letter: "Before you decide anything, sleep on it. Things look different in the morning.\n\nIf it still feels wrong tomorrow, it's okay to change direction. Quitting the wrong thing isn't failing.\n\nBut if it's just hard right now, remember how many hard things you've already gotten through. You're tougher than this moment." },
+  { id: "nosleep", cat: "hard", title: "When you're running on no sleep",
+    letter: "Short letter, because you need to rest your eyes.\n\nGet the biggest iced caramel macchiato they'll sell you. Do the minimum today. Lower the bar on purpose.\n\nNap the second you can. I'll still be here when you wake up." },
+
+  /* ---------- miss me ---------- */
+  { id: "distance", cat: "miss", title: "When the distance really sucks",
+    letter: "I know. I feel it too.\n\nSome nights the miles are just background noise, and some nights they're all you can hear. If tonight is a loud one, I'm sorry I can't be there.\n\nBut the distance is temporary. We aren't. Close your eyes for a second and know I'm thinking about you right now." },
+  { id: "voice", cat: "miss", title: "When you just need to hear my voice",
+    letter: "No reason for this one. No heavy talk.\n\nJust me, saying hi and rambling about nothing, the way I would if I were next to you on the couch while you scroll and pretend you're not listening.\n\nHi. I miss you. That's it. That's the letter." },
+  { id: "hug", cat: "miss", title: "When you need a hug and I'm not there",
+    letter: "Wrap your arms around yourself. Tighter. Yes, I'm serious.\n\nThat one's from me. Hold it a few seconds longer than feels normal, because that's how I'd do it.\n\nI owe you the real thing, and I'm keeping count. You'll get every single one." },
+  { id: "hair", cat: "miss", title: "When you wish I was there to play with your hair",
+    letter: "Me too. That's one of my favorite ways to spend an evening, honestly. You melting, me pretending I'm not the reason.\n\nUntil I'm back: put some of your Maui stuff in, brush it out slowly (no tangles, I know how you get), and close your eyes.\n\nThat's me. I'll take it from here when I'm home." },
+  { id: "annoying", cat: "miss", title: "When you miss me so much it's annoying",
+    letter: "Good. Now you know how I feel basically all the time.\n\nLook at a picture where I look ridiculous, or text me something dumb. I'll answer.\n\nMissing someone this much is annoying. It also means we've got something worth missing." },
+  { id: "reminds", cat: "miss", title: "When you see something that reminds you of me",
+    letter: "Take a picture of it and send it to me. Immediately. No matter how random it is.\n\nI love that I show up in your day like that, in the little things.\n\nFor the record, you show up in mine constantly. Every Tiffany-blue anything. Every string of pearls. Every Dunkin sign." },
+  { id: "lonely", cat: "miss", title: "When you're lonely in a full room",
+    letter: "That's the strangest kind of lonely, isn't it? Surrounded by people and still missing the one who gets you.\n\nStep outside for a second if you can. Breathe. Text me a single heart and I'll know.\n\nYou're never as alone as it feels. I'm right here in your pocket." },
+  { id: "callasleep", cat: "miss", title: "When you want to call me but I'm asleep",
+    letter: "Call anyway if you need me. I mean that. I'd rather lose sleep than have you sit with something alone.\n\nIf it can wait, leave me a voice message. I'll listen to it first thing.\n\nEither way, you win. You always get me." },
+  { id: "photos", cat: "miss", title: "When you're scrolling through our old photos",
+    letter: "Pick your favorite one and send it to me with one sentence about why.\n\nI'll do the same.\n\nWe're going to have so many more of these. Those photos aren't the highlight reel. They're the trailer." },
+  { id: "jealous", cat: "miss", title: "When you're jealous of couples who get to be together every day",
+    letter: "Same. Completely.\n\nBut here's what we have that a lot of them don't: we choose each other on purpose, every day, from far away. That takes something real.\n\nAnd one day, we'll be one of those annoying couples. Count on it." },
+
+  /* ---------- night ---------- */
+  { id: "2am", cat: "night", title: "When you're wide awake at 2 AM",
+    letter: "Turn your brightness down. Get comfortable.\n\nYou don't have to fall asleep right now. You just have to stop fighting it. Drop your shoulders. Unclench your jaw (yes, you're clenching it).\n\nWhatever your brain is chewing on will still be there in the morning, and it'll be smaller then. For now it's just you, the quiet, and me thinking about you." },
+  { id: "hot", cat: "night", title: "When you're too hot to sleep",
+    letter: "Classic you. Sleeping next to you is like sleeping next to a very cute radiator.\n\nKick the blanket off, flip the pillow to the cold side, stick one foot out. Fan on high.\n\nWhen I'm there, you can steal all the cold spots. I'll allow it." },
+  { id: "dream", cat: "night", title: "When you wake up from a bad dream",
+    letter: "Hey. You're okay. You're in your bed, it's quiet, and nothing from that dream came with you.\n\nBreathe in for four, hold it, out for six. A few times.\n\nIf I were there I'd pull you in and tell you to go back to sleep. So consider yourself pulled in. Go back to sleep, Sayang." },
+  { id: "sleepy", cat: "night", title: "When you're falling asleep thinking about me",
+    letter: "Then I'm the last thing on your mind tonight, and that's my favorite place to be.\n\nSleep well. I'll probably be the first thing you think about in the morning too.\n\nGoodnight, beautiful." },
+  { id: "overthink", cat: "night", title: "When you can't stop overthinking us",
+    letter: "Let me make it simple, so your brain can rest.\n\nI'm here. I'm not going anywhere. Whatever the thought is, the answer is still me choosing you.\n\nIf it's something real, we'll talk tomorrow, in daylight, together. Tonight, you sleep." },
+  { id: "storm", cat: "night", title: "When it's storming outside",
+    letter: "Perfect excuse for a blanket, a hot teh tarik, and zero plans.\n\nListen to the rain for a minute. It's kind of nice when you're safe inside.\n\nI'd be right next to you, stealing the blanket. You know I would." },
+  { id: "quiet", cat: "night", title: "When the house is finally quiet",
+    letter: "You made it to the quiet part of the day. Dean is out cold, probably sleeping like a little ostrich with his face buried somewhere.\n\nThis time is yours. Not for chores, not for tomorrow's list. Just you.\n\nDo something small that's only for you. And if that something is texting me, I won't complain." },
+  { id: "deannight", cat: "night", title: "When you're up in the night with Dean",
+    letter: "Middle-of-the-night mom shift. The hardest one, with no audience and no thanks.\n\nSo here's the thanks: you're doing something that matters, even half asleep in the dark.\n\nHe won't remember tonight, but he'll grow up knowing someone always came. That's you." },
+
+  /* ---------- treats ---------- */
+  { id: "coffee", cat: "treats", title: "When you need a coffee run",
+    letter: "Go. Right now. This is a sign.\n\nDunkin: caramel latte and a sausage, egg and cheese croissant. Or if it's an iced day, a caramel macchiato.\n\nSee? I know your order. I know you. Enjoy it, and send me a picture so I can be jealous." },
+  { id: "homefood", cat: "treats", title: "When you're craving food from home",
+    letter: "I wish I could take you to a hawker centre right now.\n\nHokkien mee. Carrot cake. Egg tarts. A teh tarik pulled tall. Lamb platter if we're doing halal instead.\n\nWe're going to eat our way through all of it together one day. Until then, go find the closest thing and treat yourself." },
+  { id: "sweet", cat: "treats", title: "When you need something sweet",
+    letter: "Prescription from Dr. Eddie:\n\nOne slice of chocolate mousse cake. Or a Flake. Or a Sprouts fudgy brownie. Or a Starbucks cake pop and a chocolate croissant (both is allowed).\n\nNo guilt. That's part of the prescription." },
+  { id: "comfort", cat: "treats", title: "When you need comfort food",
+    letter: "Pick one, no overthinking:\n\nSalmon belly sushi. Hot pot with extra tendon. Popeyes tenders with ketchup and ranch. Margarita pizza. A big bowl of chili.\n\nOr pretzel crisps and cream cheese on the couch. Honestly a power move." },
+  { id: "girls", cat: "treats", title: "When you're out for drinks with the girls",
+    letter: "Have the best time. Margarita with salt on the rim, vodka cranberry, or a cider. Your call.\n\nDance badly. Laugh too loud. Take pictures I'll pretend to be annoyed I wasn't in.\n\nOne rule: text me when you're home safe. That's it. Love you." },
+  { id: "massage", cat: "treats", title: "When you're about to use that massage certificate",
+    letter: "This is your official permission slip.\n\nNo guilt. No \"I should be doing something.\" No checking your phone in the parking lot.\n\nLet someone else take care of you for once. You've earned every minute, and a lot more." },
+
+  /* ---------- just because ---------- */
+  { id: "laugh", cat: "because", title: "When you need a laugh",
+    letter: "Picture me trying to do something graceful. Anything. Dancing, maybe.\n\nNow picture me confidently doing it wrong and acting like it was on purpose.\n\nThere. You smiled. Don't lie, I can tell from here." },
+  { id: "why", cat: "because", title: "When you want to know why I love you",
+    letter: "This could be a very long letter, so here's the short version.\n\nYou have the kindest heart I've ever known. You take care of everyone. You're funny when you don't mean to be. You make ordinary days feel like they count.\n\nAnd you chose me. I still can't get over that part." },
+  { id: "bored", cat: "because", title: "When you're bored",
+    letter: "Boredom challenge: text me three things you'd want to do on our next day together. No limits, no budget, no realism.\n\nHawker centre crawl? Jazz night? Squash match where you destroy me? All valid.\n\nI'll send three back. Then we combine the best ones into a plan. Go. I'm waiting." },
+  { id: "socks", cat: "because", title: "When you can't find your socks. Again.",
+    letter: "Of course you can't. You never can. It's a mystery science can't explain, and you're a science teacher.\n\nCheck the dryer. Check under the bed. Check Dean's room, he's a suspect.\n\nOr steal a pair of mine next time I'm there. I already know you will." },
+  { id: "truck", cat: "because", title: "When you're parked in your truck before heading in",
+    letter: "Engine off? Good. Don't read this while you're driving.\n\nTake two minutes. Just sit in your truck, the one place nobody needs anything from you.\n\nDeep breath. Then go in there and be amazing, like you always are." },
+  { id: "ugly", cat: "because", title: "When you're having an \"I look terrible\" day",
+    letter: "I'm going to respectfully disagree.\n\nMessy hair, no makeup, tired eyes, sweatpants: I've seen it, and I still think you're the most beautiful person I know.\n\nThrow on your pearls if it helps. But you don't need them. I'll just keep saying it until you believe me." },
+  { id: "beforework", cat: "because", title: "When you need a pick-me-up before your day",
+    letter: "Quick pep talk before you walk in.\n\nYou're good at what you do. You're kinder than you need to be. People are lucky to have you around.\n\nGo get it. I'll be here when you're done." },
+  { id: "food", cat: "because", title: "When you can't decide what to eat",
+    letter: "I'm deciding for you. Ready?\n\nMcDouble, or a McChicken with extra mayo, pickles and lettuce. If you want fancy: salmon belly sushi. If it's cold out: pho.\n\nYou're welcome. That'll be one kiss, payable later." },
+  { id: "thinking", cat: "because", title: "When you want to know what I'm thinking about",
+    letter: "Honestly? Probably you.\n\nWhat you're doing right now. Whether you ate. How your day went. That face you make when you're trying not to laugh.\n\nYou take up a lot of space in my head, and I wouldn't change it." },
+  { id: "break", cat: "because", title: "When you need a ten-minute break",
+    letter: "Ten minutes. Set a timer. Here's your list:\n\n1. Get a drink of water.\n2. Stretch your neck and shoulders.\n3. Step outside or open a window.\n4. Eat a few Arrowroot or Shrewsbury biscuits.\n5. Text me one emoji that describes your day.\n\nThat's it. Break complete. Back to being amazing." },
+  { id: "howwemet", cat: "because", title: "When you want to remember how we met",
+    letter: "Write this one yourself, Eddie: the story of how you two met, in your words.\n\n(Replace this text with your version: where you were, what you first noticed about her, and the moment you knew.)" },
+
+  /* ---------- good days ---------- */
+  { id: "good", cat: "happy", title: "When something good happens",
+    letter: "Tell me everything. Call, text, send a voice note at a ridiculous hour.\n\nI want the full story, the little details, the part you're slightly embarrassed to be this excited about.\n\nYour good news is my good news. Always." },
+  { id: "proud", cat: "happy", title: "When you're proud of yourself",
+    letter: "Good. You should be.\n\nDon't brush it off or say it was no big deal. Sit in it for a minute. You did that.\n\nAnd for the record, I was already proud of you before you opened this." },
+  { id: "squash", cat: "happy", title: "When you just crushed someone at squash",
+    letter: "Of course you did. You're basically a pro, and I'm a little scared of you on a court.\n\nBadminton too. Never challenging you to either. I value my pride.\n\nGo celebrate. Winners get chocolate mousse cake." },
+  { id: "jazz", cat: "happy", title: "When you're at a jazz night",
+    letter: "Dizzy's energy. Low lights, good drink, a band that actually knows what it's doing.\n\nClose your eyes for one song and pretend I'm next to you with my arm around you.\n\nNext time, I'm actually there. Save me a seat." },
+  { id: "deanclap", cat: "happy", title: "When Dean does something new and amazing",
+    letter: "Record it. Send it to me. I want to see it, clapping hands and all.\n\nThe sweetest baby boy, with all his textures and big feelings, is growing up because you show up for him every day.\n\nTell him I said he's a legend." },
+  { id: "countdown", cat: "happy", title: "When we're counting down to seeing each other",
+    letter: "Not long now.\n\nI'm probably already planning what we'll eat, what we'll do, and how long I can hug you before it gets weird. (It never gets weird.)\n\nSee you soon. Like, really soon." },
+  { id: "dayoff", cat: "happy", title: "When you finally get a day off",
+    letter: "Rules for today:\n\nSleep in. Chocolate croissant for breakfast. Do absolutely nothing you don't want to do.\n\nThe world will survive one day without you holding it up. Enjoy it, Sayang. You've earned it." },
+  { id: "noreason", cat: "happy", title: "When you're happy for no reason",
+    letter: "I love this for you.\n\nDon't question it, don't analyze it, don't wait for something to ruin it. Just enjoy it.\n\nAnd if you feel like sharing, send me a selfie of that smile. I'll keep it." },
+  { id: "plane", cat: "happy", title: "When you're on a plane",
+    letter: "I hope you got your aisle seat. If you didn't, I'm filing a complaint.\n\nSnacks out, headphones in, phone on airplane mode. Text me the second you land.\n\nEspecially if you're flying to me." },
+
+  /* ---------- us ---------- */
+  { id: "future", cat: "us", title: "When you want to dream about our future",
+    letter: "Okay, let's dream a little.\n\nA place that's ours. Slow mornings, coffee for you, Dean clapping at the breakfast table. Me burning something while you laugh at me.\n\nMaybe a Tiffany-blue Beetle in the driveway next to your truck. I don't know every detail yet, but I know who's in it. You're in all of it." },
+  { id: "doubt", cat: "us", title: "When you doubt us, even for a second",
+    letter: "It's okay to have that moment. Distance does that to people.\n\nSo here's what's true, whether you feel it right now or not: I'm all in. I choose you on the easy days and the hard ones.\n\nIf something's bothering you, tell me. We fix things together. That's how we work." },
+  { id: "fight", cat: "us", title: "After our first fight since you got this",
+    letter: "If you're reading this, we probably both said things a little too sharp.\n\nI'm sorry for my part. I mean it.\n\nA fight doesn't mean we're breaking. It means we both care enough to be upset. Call me when you're ready. I'll be waiting, and I'll be softer." },
+  { id: "together", cat: "us", title: "When we're finally in the same city",
+    letter: "Wait. Why are you reading a letter?\n\nPut the phone down and come find me. I'm right there.\n\n(Okay, finish reading first. Now go.)" },
+
+  /* ---------- special days (set "unlock" to keep them sealed) ---------- */
+  { id: "birthday", cat: "special", unlock: "", title: "When it's your birthday",
+    letter: "Happy birthday, Sayang.\n\nThe world got a lot better the day you showed up in it, and mine got better the day you showed up in it too.\n\nToday you don't lift a finger. Cake (chocolate mousse, obviously), something rose gold, and everyone spoiling you. I'll do my part the second I can." },
+  { id: "anniversary", cat: "special", unlock: "", title: "When it's our anniversary",
+    letter: "Another year of us.\n\nThank you for every patient night, every long call, every time you chose me again.\n\nHere's to the next one. And the one after that. I'm not going anywhere." },
+  { id: "snow", cat: "special", title: "When it's the first snow",
+    letter: "First snow! Go look at it. Even just out the window.\n\nCatch one snowflake if you can. Make a wish on it.\n\nMine's already used up. I wished for you." },
+  { id: "newyear", cat: "special", unlock: "", title: "When it's New Year's Eve",
+    letter: "Midnight kiss, delivered by letter. Consider yourself kissed.\n\nThis year, I want more time with you, more trips, more laughing, and fewer miles.\n\nHappy New Year, Viv. You're my favorite part of every year." }
+];
+
+const VIDEO_SHELVES = [
+  { id: "every",   name: "Every day",        note: "For ordinary days that need me.",      a: "#a9e6df", b: "#6fcac1" },
+  { id: "aboutus", name: "About us",         note: "Our story, told by me.",               a: "#ffd6cf", b: "#f2a69c" },
+  { id: "silly",   name: "Just being silly", note: "Because you deserve to laugh.",        a: "#ffe9a8", b: "#ffc766" },
+  { id: "deanv",   name: "For Dean",         note: "So he knows me too.",                  a: "#cfe6ff", b: "#93c1f5" },
+  { id: "dates",   name: "For special days", note: "Save these for the right moment.",     a: "#f5d6c8", b: "#d99a86" }
+];
+
+const VIDEOS = [
+  { id: "v1",  shelf: "every",   youtubeId: "YOUR_VIDEO_ID_1",  file: "", title: "Good morning from me",            note: "For starting the day with my voice instead of an alarm." },
+  { id: "v2",  shelf: "every",   youtubeId: "YOUR_VIDEO_ID_2",  file: "", title: "A pep talk before a big day",     note: "Watch this right before the thing you're nervous about." },
+  { id: "v3",  shelf: "every",   youtubeId: "YOUR_VIDEO_ID_3",  file: "", title: "A little tour of my day",         note: "So you can see where I am when I'm not with you." },
+  { id: "v4",  shelf: "every",   youtubeId: "YOUR_VIDEO_ID_4",  file: "", title: "Bedtime, from me",                note: "Low voice, lights off. Let it play until you drift." },
+  { id: "v9",  shelf: "every",   youtubeId: "YOUR_VIDEO_ID_9",  file: "", title: "Goodnight, Sayang",               note: "Short and sweet. For every night I can't say it in person." },
+  { id: "v10", shelf: "every",   youtubeId: "YOUR_VIDEO_ID_10", file: "", title: "Drink water and eat something",   note: "Your official reminder, from your favorite nag." },
+  { id: "v11", shelf: "every",   youtubeId: "YOUR_VIDEO_ID_11", file: "", title: "Getting-ready hype",              note: "Play it while you get ready." },
+  { id: "v12", shelf: "every",   youtubeId: "YOUR_VIDEO_ID_12", file: "", title: "Breathe with me",                 note: "Two minutes. Just follow my voice." },
+  { id: "v8",  shelf: "every",   youtubeId: "YOUR_VIDEO_ID_8",  file: "", title: "Just saying hi",                  note: "No reason. Just me." },
+
+  { id: "v13", shelf: "aboutus", youtubeId: "YOUR_VIDEO_ID_13", file: "", title: "How we met, my version",          note: "I'm telling it my way. You can correct me later." },
+  { id: "v14", shelf: "aboutus", youtubeId: "YOUR_VIDEO_ID_14", file: "", title: "My favorite memory of us",        note: "I think about this one a lot." },
+  { id: "v6",  shelf: "aboutus", youtubeId: "YOUR_VIDEO_ID_6",  file: "", title: "Things I love about you",         note: "The list keeps growing. Here's where it's at." },
+  { id: "v15", shelf: "aboutus", youtubeId: "YOUR_VIDEO_ID_15", file: "", title: "What I want to do with you next", note: "Hawker centres, jazz nights, all of it." },
+  { id: "v16", shelf: "aboutus", youtubeId: "YOUR_VIDEO_ID_16", file: "", title: "How well do I know you?",         note: "Ten questions about you. Grade me honestly." },
+  { id: "v17", shelf: "aboutus", youtubeId: "YOUR_VIDEO_ID_17", file: "", title: "Little things you do",            note: "The small stuff you don't know I notice." },
+
+  { id: "v5",  shelf: "silly",   youtubeId: "YOUR_VIDEO_ID_5",  file: "", title: "Something to make you laugh",     note: "No context. Just trust me." },
+  { id: "v28", shelf: "silly",   youtubeId: "YOUR_VIDEO_ID_28", file: "", title: "Me ordering your Dunkin order",   note: "Caramel latte, sausage egg and cheese croissant. Watch me try." },
+  { id: "v29", shelf: "silly",   youtubeId: "YOUR_VIDEO_ID_29", file: "", title: "My first teh tarik attempt",      note: "Pulling it tall. Or trying to." },
+  { id: "v18", shelf: "silly",   youtubeId: "YOUR_VIDEO_ID_18", file: "", title: "Me trying to cook",               note: "Watch at your own risk." },
+  { id: "v19", shelf: "silly",   youtubeId: "YOUR_VIDEO_ID_19", file: "", title: "The dance I promised you",        note: "Yes, I actually did it." },
+  { id: "v20", shelf: "silly",   youtubeId: "YOUR_VIDEO_ID_20", file: "", title: "Our love story: the trailer",     note: "Dramatic narrator voice. In theaters never." },
+  { id: "v21", shelf: "silly",   youtubeId: "YOUR_VIDEO_ID_21", file: "", title: "Reacting to our old photos",      note: "Some of these are rough. Mostly mine." },
+
+  { id: "v7",  shelf: "deanv",   youtubeId: "YOUR_VIDEO_ID_7",  file: "", title: "A message just for Dean",         note: "For when he asks where I am." },
+  { id: "v22", shelf: "deanv",   youtubeId: "YOUR_VIDEO_ID_22", file: "", title: "A bedtime story for Dean",        note: "Watch it together at bedtime." },
+  { id: "v23", shelf: "deanv",   youtubeId: "YOUR_VIDEO_ID_23", file: "", title: "Fire trucks and big dinos",       note: "His favorite things, narrated by me. Clapping encouraged." },
+
+  { id: "v24", shelf: "dates",   youtubeId: "YOUR_VIDEO_ID_24", file: "", title: "Happy birthday",                  note: "Save this one for the day." },
+  { id: "v25", shelf: "dates",   youtubeId: "YOUR_VIDEO_ID_25", file: "", title: "Happy anniversary",               note: "For our day." },
+  { id: "v26", shelf: "dates",   youtubeId: "YOUR_VIDEO_ID_26", file: "", title: "Get well soon",                   note: "For when you're sick in bed." },
+  { id: "v27", shelf: "dates",   youtubeId: "YOUR_VIDEO_ID_27", file: "", title: "When you miss my laugh",          note: "Turn the volume up." }
+];
+
+const DAILY = [
+  "You're doing better than you think you are.",
+  "I'm thinking about you right now. Yes, right now.",
+  "Drink some water. Then text me. In that order.",
+  "You make ordinary days feel like they count.",
+  "Today, be as kind to yourself as you are to everyone else.",
+  "Treat yourself to the iced caramel macchiato. Doctor's orders.",
+  "Every mile between us is one I'll gladly close.",
+  "You're my favorite notification.",
+  "Rest is productive. Take some today.",
+  "Dean is lucky. So am I.",
+  "You don't have to earn a break. Take one.",
+  "I'd choose you again. Every single time.",
+  "Your laugh is my favorite sound.",
+  "Whatever today brings, you're not facing it alone.",
+  "Proud of you. No special reason. Just am.",
+  "One day closer to seeing you.",
+  "You're allowed to say no to things today.",
+  "If nobody told you yet today: you look beautiful.",
+  "Wear the pearls. Just because.",
+  "Strong doesn't mean you never get tired.",
+  "I hope something small makes you happy today.",
+  "Be patient with yourself. You're doing a lot.",
+  "You're home to me, wherever you are.",
+  "Text me something random today. I like those.",
+  "You're the best part of my day, even from far away.",
+  "Tired is temporary. You are amazing permanently.",
+  "Take the long shower. You deserve it.",
+  "You're my favorite person to miss.",
+  "Breathe. You've handled harder days than this.",
+  "Your kind heart is my favorite thing about you.",
+  "Still crazy about you. Just checking in."
+];
+
+const GIFT = {
+  id: "gift", title: "Mandatory Pause Button", label: "A gift from me", paper: "#e6b6a4",
+  letter: "Sayang,\n\nThis one isn't a suggestion. It's an order.\n\nBook the massage. Don't save it for a \"better time.\" There isn't one, so pick a day and put it on the calendar.\n\nWhen the day comes: phone on Do Not Disturb. Dean is covered. The dishes, the messages, the laundry will all still be there in two hours, and they can wait.\n\nAfterwards, get yourself a caramel latte on the way home. For a couple of hours, nobody needs anything from you. You give everyone so much. This is me giving a little of it back."
+};
+/* ===================================================================== */
+
+const KEY = "openmewhen-v1", FKEY = "openmewhen-favs", RKEY = "openmewhen-reply";
+const load = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
+const store = (k, v) => { try { localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v)); } catch (e) {} };
+let seen = load(KEY), favs = load(FKEY);
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = i => document.getElementById(i);
+const realYT = id => !!id && !/^YOUR_/.test(id);
+const hasVid = o => !!(o.file || realYT(o.youtubeId));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.3 5 6.6 5c2 0 3.4 1.1 5.4 3.2C14 6.1 15.4 5 17.4 5c3.3 0 5.6 3.3 4.1 6.8C19.5 16.4 12 21 12 21z"/></svg>';
+const PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg>';
+const ARROW = d => `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d ? "M9 5l7 7-7 7" : "M15 5l-7 7 7 7"}"/></svg>`;
+const shelfOf = id => SHELVES.find(s => s.id === id) || SHELVES[0];
+const byId = id => LETTERS.find(l => l.id === id);
+const lower = t => t.replace(/^When /, "when ").replace(/^After /, "after ");
+
+const parseDay = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
+const today = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+const isLocked = l => { const d = parseDay(l.unlock); return !!d && d > today(); };
+const fmt = d => d.toLocaleDateString(undefined, {month: "short", day: "numeric"});
+
+/* static bits */
+$("pearls").innerHTML = Array.from({length: 18}, (_, i) => { const s = 6 + (i * 5) % 12;
+  return `<span style="left:${(i * 37 + 7) % 100}%;width:${s}px;height:${s}px;animation-duration:${11 + (i * 7) % 10}s;animation-delay:-${(i * 3.3) % 16}s"></span>`; }).join("");
+$("stack").innerHTML = `<div style="position:absolute;inset:0"></div>` + `<div class="envl"><span class="wax">${HEART}</span></div>`.repeat(3);
+$("stageWax").innerHTML = HEART;
+$("sparks").innerHTML = Array.from({length: 20}, (_, i) => { const a = i / 20 * Math.PI * 2, r = 70 + (i % 3) * 26; return `<i style="--dx:${(Math.cos(a) * r).toFixed(1)}px;--dy:${(Math.sin(a) * r).toFixed(1)}px"></i>`; }).join("");
+$("footSig").textContent = SIGN_OFF;
+$("noteSig").textContent = SIGN_OFF;
+{ const t = today(), n = Math.floor((t - new Date(t.getFullYear(), 0, 0)) / 864e5);
+  $("noteText").textContent = DAILY[n % DAILY.length];
+  $("noteDate").textContent = "A note for today · " + t.toLocaleDateString(undefined, {weekday: "long", month: "long", day: "numeric"}); }
+{ const v = parseDay(NEXT_VISIT);
+  if (v) { const days = Math.round((v - today()) / 864e5);
+    if (days >= 0) { $("count").classList.add("on"); $("countNum").textContent = days === 0 ? "♡" : days;
+      $("countTxt").textContent = days === 0 ? "Today's the day. I'm on my way." : (days === 1 ? "day" : "days") + " until I see you"; } } }
+$("moods").innerHTML = MOODS.map((m, i) => `<button class="chip" type="button" data-mood="${i}" style="--c:${esc(m.color)}">${esc(m.label)}</button>`).join("");
+
+/* shelves */
+function slotHTML(l, s) {
+  const locked = isLocked(l), d = parseDay(l.unlock);
+  const cls = ["slot", seen[l.id] && !locked ? "done" : "", locked ? "locked" : "", favs[l.id] ? "faved" : ""].join(" ");
+  return `<button class="${cls}" type="button" data-letter="${esc(l.id)}" aria-label="${esc(l.title)}${locked ? " (locked)" : seen[l.id] ? " (opened)" : ""}">
+    <div class="envl" style="--p:${esc(s.paper)}">
+      <span class="fav">${HEART}</span>
+      <span class="tag o">Opened</span><span class="tag l">${locked && d ? "Opens " + esc(fmt(d)) : ""}</span>
+      <span class="wax">${HEART}</span>
+      <div class="txt"><span>${locked ? "Not yet…" : "Open me"}</span><b>${esc(lower(l.title))}</b></div>
+    </div></button>`;
+}
+function shelfWrap(key, name, dot, note, inner) {
+  return `<section class="wrap shelf">
+    <div class="shead"><div><h2 class="h2"><span class="dot" style="background:${dot}"></span>${esc(name)}</h2><p>${esc(note)}</p></div>
+      <div class="nav"><button type="button" data-scroll="${key}" data-dir="-1" aria-label="Previous">${ARROW(0)}</button><button type="button" data-scroll="${key}" data-dir="1" aria-label="Next">${ARROW(1)}</button></div></div>
+    <div class="track" id="t-${key}">${inner}</div></section>`;
+}
+function vidSlot(v, vs) {
+  const ok = hasVid(v);
+  return `<button class="slot vid${seen[v.id] ? " done" : ""}" type="button" data-video="${esc(v.id)}">
+    <div class="vtile${ok ? "" : " soon"}" style="--a:${esc(vs.a)};--b:${esc(vs.b)}"><span class="ring2"></span><span class="play">${PLAY}</span>
+      <div class="vt"><span>${ok ? "Video" : "Coming soon"}</span><b>${esc(v.title)}</b></div></div></button>`;
+}
+
+function render() {
+  const favList = LETTERS.filter(l => favs[l.id]);
+  let html = "";
+  if (favList.length) html += shelfWrap("favs", "Saved", "#c0566a", "The ones you wanted to keep close · " + favList.length,
+    favList.map(l => slotHTML(l, shelfOf(l.cat))).join(""));
+  html += SHELVES.map(s => { const items = LETTERS.filter(l => l.cat === s.id); return items.length ?
+    shelfWrap(s.id, s.name, esc(s.paper), s.note + " · " + items.length + " letters", items.map(l => slotHTML(l, s)).join("")) : ""; }).join("");
+  const ready = VIDEOS.filter(hasVid).length;
+  html += `<section class="wrap divider"><h2>Press <em>play.</em></h2><p>Little videos, just from me. ${ready ? ready + " ready to watch, more on the way." : "They're on the way. Check back soon."}</p></section>`;
+  html += VIDEO_SHELVES.map(vs => { const items = VIDEOS.filter(v => v.shelf === vs.id); return items.length ?
+    shelfWrap("v-" + vs.id, vs.name, esc(vs.b), vs.note, items.map(v => vidSlot(v, vs)).join("")) : ""; }).join("");
+  $("shelves").innerHTML = html;
+  const total = LETTERS.length, n = LETTERS.filter(l => seen[l.id]).length;
+  $("ringNum").textContent = n + " / " + total;
+  $("ringLbl").textContent = n === total ? "every letter opened ♡" : "letters opened";
+  $("ringFill").style.strokeDashoffset = 169.6 * (1 - n / total);
+}
+
+/* opening scene */
+const ov = $("ov"), scene = $("scene"), stage = $("stage");
+let timers = [], lastFocus = null, currentId = null;
+
+function videoBlock(o) {
+  if (o.file) return `<div class="vframe"><video src="${esc(o.file)}" controls playsinline preload="metadata"></video></div>`;
+  if (!realYT(o.youtubeId)) return "";
+  const id = encodeURIComponent(o.youtubeId);
+  return `<div class="vframe"><iframe src="https://www.youtube.com/embed/${id}?rel=0&playsinline=1" title="Video from ${esc(NAME)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    <a class="ylink" href="https://youtu.be/${id}" target="_blank" rel="noopener">${PLAY}Watch on YouTube</a>`;
+}
+
+function show(paper, animate) {
+  timers.forEach(clearTimeout); timers = [];
+  if (!ov.classList.contains("on")) lastFocus = document.activeElement;
+  ov.style.setProperty("--p", paper);
+  stage.classList.remove("crack", "open"); scene.classList.remove("read");
+  void stage.offsetWidth;
+  ov.scrollTop = 0;
+  ov.classList.add("on"); ov.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  const fast = reduce || !animate;
+  const go = (fn, t) => timers.push(setTimeout(fn, fast ? 0 : t));
+  go(() => stage.classList.add("crack"), 350);
+  go(() => stage.classList.add("open"), 700);
+  go(() => { scene.classList.add("read"); $("xBtn").focus({preventScroll: true}); }, 2050);
+  return fast ? 0 : 2050;
+}
+
+function syncFav() {
+  const on = !!favs[currentId];
+  $("favBtn").textContent = on ? "♥ Saved" : "♡ Save";
+  $("favBtn").classList.toggle("on", on);
+  $("favBtn").setAttribute("aria-pressed", on);
+}
+
+function openLetter(l, isGift) {
+  if (!isGift && isLocked(l)) {
+    currentId = null;
+    $("pCat").textContent = "Not yet…";
+    $("pTitle").textContent = "Nice try, Sayang.";
+    $("pBody").textContent = "This one stays sealed until " + parseDay(l.unlock).toLocaleDateString(undefined, {weekday: "long", month: "long", day: "numeric"}) + ".\n\nIt'll be worth the wait. Promise.";
+    $("pVideo").innerHTML = ""; $("pSig").textContent = SIGN_OFF;
+    $("another").hidden = false; $("favBtn").hidden = true;
+    show("#d9d4cd", false); return;
+  }
+  const s = isGift ? {name: GIFT.label, paper: GIFT.paper} : shelfOf(l.cat);
+  currentId = isGift ? null : l.id;
+  $("pCat").textContent = s.name;
+  $("pTitle").textContent = l.title;
+  $("pBody").textContent = l.letter;
+  $("pVideo").innerHTML = videoBlock(l);
+  $("pSig").textContent = SIGN_OFF;
+  $("another").hidden = false;
+  $("favBtn").hidden = isGift;
+  if (!isGift) syncFav();
+  const wait = show(s.paper, true);
+  if (!seen[l.id]) { seen[l.id] = true; store(KEY, seen); timers.push(setTimeout(render, wait)); }
+}
+
+function openVideo(v) {
+  const ok = hasVid(v), vs = VIDEO_SHELVES.find(s => s.id === v.shelf) || VIDEO_SHELVES[0];
+  currentId = null;
+  $("pCat").textContent = "Press play · " + vs.name;
+  $("pTitle").textContent = v.title;
+  $("pBody").textContent = v.note;
+  $("pVideo").innerHTML = ok ? videoBlock(v) : `<div class="soonbox">I'm still recording this one. Check back soon — it'll be worth it.</div>`;
+  $("pSig").textContent = SIGN_OFF;
+  $("another").hidden = true; $("favBtn").hidden = true;
+  show(vs.b, false);
+  if (ok && !seen[v.id]) { seen[v.id] = true; store(KEY, seen); render(); }
+}
+
+function close() {
+  timers.forEach(clearTimeout); timers = [];
+  ov.classList.remove("on"); ov.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  setTimeout(() => { if (!ov.classList.contains("on")) $("pVideo").innerHTML = ""; }, 400);
+  if (lastFocus && document.contains(lastFocus)) lastFocus.focus({preventScroll: true});
+}
+
+function pickFrom(list) {
+  list = list.filter(l => l && !isLocked(l));
+  const fresh = list.filter(l => !seen[l.id]), pool = fresh.length ? fresh : list;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+const surprise = () => { const l = pickFrom(LETTERS); if (l) openLetter(l, false); };
+
+document.addEventListener("click", e => {
+  const sc = e.target.closest("[data-scroll]");
+  if (sc) { const t = $("t-" + sc.dataset.scroll); t.scrollBy({left: sc.dataset.dir * t.clientWidth * .8, behavior: reduce ? "auto" : "smooth"}); return; }
+  const mb = e.target.closest("[data-mood]");
+  if (mb) { const l = pickFrom(MOODS[mb.dataset.mood].ids.map(byId)); if (l) openLetter(l, false); return; }
+  const lb = e.target.closest("[data-letter]");
+  if (lb) { const l = byId(lb.dataset.letter); if (l) openLetter(l, false); return; }
+  const vb = e.target.closest("[data-video]");
+  if (vb) { const v = VIDEOS.find(x => x.id === vb.dataset.video); if (v) openVideo(v); }
+});
+$("surprise").addEventListener("click", surprise);
+$("another").addEventListener("click", surprise);
+$("favBtn").addEventListener("click", () => {
+  if (!currentId) return;
+  if (favs[currentId]) delete favs[currentId]; else favs[currentId] = true;
+  store(FKEY, favs); syncFav(); render();
+});
+$("xBtn").addEventListener("click", close);
+$("fold").addEventListener("click", close);
+scene.addEventListener("click", e => { if (e.target === scene && scene.classList.contains("read")) close(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && ov.classList.contains("on")) close(); });
+
+const box = $("replyBox");
+try { box.value = localStorage.getItem(RKEY) || ""; } catch (e) {}
+box.addEventListener("input", () => store(RKEY, box.value));
+$("copyBtn").addEventListener("click", async () => {
+  const txt = box.value.trim();
+  if (!txt) { $("copyMsg").textContent = "Write something first ♡"; return; }
+  try { await navigator.clipboard.writeText(txt); $("copyMsg").textContent = "Copied. Now paste it in a text to " + NAME + "."; }
+  catch (e) { box.focus(); box.select(); $("copyMsg").textContent = "Selected. Tap Copy from the menu, then paste it in a text."; }
+});
+
+render();
+}
+</script>
+</body>
+</html>
