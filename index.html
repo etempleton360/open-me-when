@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Open Me When</title>
-<meta name="claude:search" content="A personal Open Me When app of sealed love letters and short videos on bright themed shelves, with a mood picker, a daily note, a countdown, favorites, date-locked envelopes, a things-I-know-about-you section and a write-back box. Tapping an envelope breaks a rose-gold seal and unfolds the letter. Deep teal night background with robin's-egg blue, rose gold and pearl accents.">
-<meta name="theme-color" content="#0b1618">
+<meta name="claude:search" content="A personal Open Me When app of sealed love letters and short videos on bright themed shelves, with a mood picker, a daily note, a countdown, favorites, date-locked envelopes, a things-I-know-about-you section and a write-back box. Tapping an envelope breaks a rose-gold seal and unfolds the letter. Deep teal night background with robin's-egg blue, rose gold and pearl accents, pounamu greens, koru fern-frond line art and a few words of te reo Māori.">
+<meta name="theme-color" content="#07130f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>document.documentElement.classList.add("night")</script>
@@ -13,8 +13,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Instrument+Sans:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#fbf8f3;--hero:#81d8d0;--hero2:#a9e6df;--heroInk:#123b3a;--panel:#fff;--panel2:#f4efe8;--line:#e8dfd3;--ink:#3a2a24;--soft:#6b5a52;--mute:#94867d;--rose:#c98b7a;--rose2:#e8b4a3;--paper:#fffdf8;--pink:#3a2a24;--btn:#3a2a24;--btnInk:#fff;--shadow:rgba(58,42,36,.28)}
-html.night{color-scheme:dark;--bg:#0b1618;--hero:#0d2326;--hero2:#123a3b;--heroInk:#eef8f6;--panel:#122428;--panel2:#183034;--line:#24403f;--ink:#eef7f5;--soft:#b7cdca;--mute:#8aa6a3;--rose:#e3a996;--rose2:#e8b4a3;--paper:#f6efe4;--btn:#81d8d0;--btnInk:#0b1618;--shadow:rgba(0,0,0,.6)}
-html.night body{background:radial-gradient(120% 60% at 50% 0%,#0f2a2c 0%,var(--bg) 55%) fixed,var(--bg)}
+html.night{color-scheme:dark;--bg:#07130f;--hero:#0a2419;--hero2:#0f3a2c;--heroInk:#eef8f4;--panel:#0f231c;--panel2:#152e25;--line:#22433a;--ink:#eef7f3;--soft:#b6cdc4;--mute:#88a69a;--rose:#e3a996;--rose2:#e8b4a3;--paper:#f6efe4;--btn:#81d8d0;--btnInk:#07130f;--shadow:rgba(0,0,0,.6);--pounamu:#3f9b7a}
+html.night body{background:radial-gradient(120% 60% at 50% 0%,#0d2c22 0%,var(--bg) 55%) fixed,var(--bg)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;transition:background .4s}
@@ -36,7 +36,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid va
 
 <style>
 .hero{position:relative;overflow:hidden;color:var(--heroInk);background:radial-gradient(90% 60% at 80% 10%,rgba(255,255,255,.55),transparent 60%),linear-gradient(170deg,var(--hero2),var(--hero) 60%);padding:calc(40px + env(safe-area-inset-top)) 0 64px;border-radius:0 0 36px 36px}
-html.night .hero{background:radial-gradient(60% 45% at 85% 5%,rgba(129,216,208,.28),transparent 70%),radial-gradient(50% 40% at 10% 90%,rgba(227,169,150,.16),transparent 70%),linear-gradient(170deg,var(--hero2),var(--hero) 65%);box-shadow:inset 0 -1px 0 rgba(129,216,208,.18)}
+html.night .hero{background:radial-gradient(60% 45% at 85% 5%,rgba(129,216,208,.24),transparent 70%),radial-gradient(70% 55% at 0% 60%,rgba(63,155,122,.28),transparent 70%),radial-gradient(50% 40% at 30% 100%,rgba(227,169,150,.14),transparent 70%),linear-gradient(170deg,var(--hero2),var(--hero) 65%);box-shadow:inset 0 -1px 0 rgba(129,216,208,.18)}
 html.night .hero h1{color:#f4fbfa}
 html.night .lede{color:#cfe2df;opacity:1}
 html.night .mood,html.night .reply{background:linear-gradient(160deg,rgba(129,216,208,.07),rgba(255,255,255,.02)),var(--panel);border-color:rgba(129,216,208,.18)}
@@ -56,6 +56,13 @@ html.night .nav button{background:var(--panel2);border-color:var(--line)}
 .stack .envl:nth-child(4){--p:#fffaf2;top:24%;transform:rotate(-2deg)}
 @keyframes bob{50%{translate:0 -10px}}
 .strand{position:absolute;left:4%;right:4%;bottom:-2%;height:60px;pointer-events:none}
+.korubig{position:absolute;right:-28px;bottom:70px;width:min(46vw,230px);opacity:.38;pointer-events:none}
+.korubig path,.korubig circle{stroke:#f2bfae}
+.shead .k{display:inline-block;width:22px;height:30px;margin-right:10px;vertical-align:middle;position:relative;top:-4px}
+.reo{margin:8px 0 0!important;font-size:14px;color:var(--soft)!important}
+.reo i{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;font-weight:600;color:#81d8d0;font-style:italic;margin-right:4px}
+.pk{position:absolute;right:14px;top:22px;width:64px;opacity:.22;pointer-events:none}
+.pk path,.pk circle{stroke:#a8665a}
 .kicker{display:inline-block;background:rgba(255,255,255,.55);color:var(--heroInk);font-size:14px;font-weight:600;padding:6px 14px;border-radius:99px;margin:0 0 14px}
 html.night .kicker{background:rgba(129,216,208,.15)}
 .hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(58px,17vw,108px);line-height:.9;letter-spacing:-.01em}
@@ -82,10 +89,11 @@ html.night .count{background:var(--panel)}
 </style>
 <header class="hero">
   <div class="pearls" id="pearls" aria-hidden="true"></div>
+  <div class="korubig" id="koruHero" aria-hidden="true"></div>
   <div class="wrap hgrid">
     <div class="stack" id="stack" aria-hidden="true"></div>
     <div>
-      <p class="kicker">Just for you, Viv</p>
+      <p class="kicker">Kia ora, Viv</p>
       <h1>Open Me <em>When…</em></h1>
       <p class="lede">Letters and little videos for whatever today turns out to be. Pick the one that fits, or let me pick for you.</p>
       <div class="hrow">
@@ -246,6 +254,7 @@ html.night .ov{background:rgba(6,16,17,.88)}
     </div>
     <div class="sheet" id="sheet">
       <article class="paper">
+        <span class="pk" id="paperKoru" aria-hidden="true"></span>
         <p class="cat"><i></i><span id="pCat"></span></p>
         <h2 id="pTitle"></h2>
         <div class="body" id="pBody"></div>
@@ -284,24 +293,24 @@ html.night .ov{background:rgba(6,16,17,.88)}
    The page switches to a softer night look from 9 PM to 6 AM.
    ===================================================================== */
 const NAME = "Eddie";
-const SIGN_OFF = "— Eddie";
+const SIGN_OFF = "Arohanui, Eddie";
 const NEXT_VISIT = "";
 
 const SHELVES = [
-  { id: "hard",    name: "For the hard days",   note: "When today took more than it gave.",    paper: "#9fe0d8" },
-  { id: "miss",    name: "When you miss me",    note: "For the miles in between.",             paper: "#f7b8b0" },
-  { id: "night",   name: "Late at night",       note: "One earbud in, lights low.",             paper: "#c3baf0" },
-  { id: "treats",  name: "Treat yourself",      note: "Coffee, cake, and everything you love.", paper: "#ffd98a" },
-  { id: "because", name: "Just because",        note: "No reason needed.",                      paper: "#fff3dd" },
-  { id: "happy",   name: "For the good days",   note: "So I can celebrate with you.",           paper: "#ffbf96" },
-  { id: "us",      name: "Us, and what's next", note: "For thinking about where we're going.",  paper: "#f2c6de" },
-  { id: "special", name: "Special days",        note: "Some of these wait for their day.",      paper: "#e6b6a4" }
+  { id: "hard",    reo: "Kia kaha", mean: "stay strong", name: "For the hard days",   note: "When today took more than it gave.",    paper: "#9fe0d8" },
+  { id: "miss",    reo: "Aroha", mean: "love", name: "When you miss me",    note: "For the miles in between.",             paper: "#f7b8b0" },
+  { id: "night",   reo: "Pō", mean: "night", name: "Late at night",       note: "One earbud in, lights low.",             paper: "#c3baf0" },
+  { id: "treats",  reo: "Kai", mean: "food", name: "Treat yourself",      note: "Coffee, cake, and everything you love.", paper: "#ffd98a" },
+  { id: "because", reo: "Mōu", mean: "for you", name: "Just because",        note: "No reason needed.",                      paper: "#fff3dd" },
+  { id: "happy",   reo: "Harikoa", mean: "joy", name: "For the good days",   note: "So I can celebrate with you.",           paper: "#ffbf96" },
+  { id: "us",      reo: "Tāua", mean: "the two of us", name: "Us, and what's next", note: "For thinking about where we're going.",  paper: "#f2c6de" },
+  { id: "special", reo: "Rā motuhake", mean: "special days", name: "Special days",        note: "Some of these wait for their day.",      paper: "#e6b6a4" }
 ];
 
 const MOODS = [
   { label: "Tired",           color: "#9fe0d8", ids: ["shift","nosleep","sick","break","dayoff","truck"] },
   { label: "Sad",             color: "#c3baf0", ids: ["enough","cried","lonely","alone","ugly"] },
-  { label: "Missing you",     color: "#f7b8b0", ids: ["distance","voice","hug","annoying","reminds","photos","callasleep","hair"] },
+  { label: "Missing you",     color: "#f7b8b0", ids: ["aotearoa","distance","voice","hug","annoying","reminds","photos","callasleep","hair"] },
   { label: "Stressed",        color: "#ffbf96", ids: ["wrong","rude","snapped","giveup","dean","students","beforework"] },
   { label: "Can't sleep",     color: "#b6c8f2", ids: ["2am","dream","overthink","storm","quiet","sleepy","hot"] },
   { label: "Hungry",          color: "#ffd98a", ids: ["coffee","homefood","sweet","food","comfort"] },
@@ -350,6 +359,8 @@ const LETTERS = [
     letter: "Good. Now you know how I feel basically all the time.\n\nLook at a picture where I look ridiculous, or text me something dumb. I'll answer.\n\nMissing someone this much is annoying. It also means we've got something worth missing." },
   { id: "reminds", cat: "miss", title: "When you see something that reminds you of me",
     letter: "Take a picture of it and send it to me. Immediately. No matter how random it is.\n\nI love that I show up in your day like that, in the little things.\n\nFor the record, you show up in mine constantly. Every Tiffany-blue anything. Every string of pearls. Every Dunkin sign." },
+  { id: "aotearoa", cat: "miss", title: "When you miss Aotearoa",
+    letter: "Kāinga. Home. Some days you just miss it, and that's allowed.\n\nMake yourself a bowl of Trident noodles. Put the kettle on. Get out the Shrewsbury biscuits, or the Arrowroots if that's what's in the cupboard.\n\nHome is where you come from, and it's who you carry with you. One day I want you to show me all of it, every place that made you who you are." },
   { id: "lonely", cat: "miss", title: "When you're lonely in a full room",
     letter: "That's the strangest kind of lonely, isn't it? Surrounded by people and still missing the one who gets you.\n\nStep outside for a second if you can. Breathe. Text me a single heart and I'll know.\n\nYou're never as alone as it feels. I'm right here in your pocket." },
   { id: "callasleep", cat: "miss", title: "When you want to call me but I'm asleep",
@@ -501,7 +512,7 @@ const VIDEOS = [
 ];
 
 const DAILY = [
-  "You're doing better than you think you are.",
+  "Kia kaha. You're doing better than you think you are.",
   "I'm thinking about you right now. Yes, right now.",
   "Drink some water. Then text me. In that order.",
   "You make ordinary days feel like they count.",
@@ -513,6 +524,8 @@ const DAILY = [
   "Dean is lucky. So am I.",
   "You don't have to earn a break. Take one.",
   "I'd choose you again. Every single time.",
+  "Arohanui. Lots of love, today and always.",
+  "Ka kite anō. Until I see you again, I'm right here.",
   "Your laugh is my favorite sound.",
   "Whatever today brings, you're not facing it alone.",
   "Proud of you. No special reason. Just am.",
@@ -523,7 +536,7 @@ const DAILY = [
   "Strong doesn't mean you never get tired.",
   "I hope something small makes you happy today.",
   "Be patient with yourself. You're doing a lot.",
-  "You're home to me, wherever you are.",
+  "You're my kāinga. My home, wherever you are.",
   "Text me something random today. I like those.",
   "You're the best part of my day, even from far away.",
   "Tired is temporary. You are amazing permanently.",
@@ -562,6 +575,19 @@ const today = () => { const d = new Date(); return new Date(d.getFullYear(), d.g
 const isLocked = l => { const d = parseDay(l.unlock); return !!d && d > today(); };
 const fmt = d => d.toLocaleDateString(undefined, {month: "short", day: "numeric"});
 
+/* koru: an unfurling fern frond, drawn as a line */
+function koru(cls) {
+  const cx = 50, cy = 42, pts = [];
+  for (let i = 0; i <= 90; i++) { const t = i / 90, th = -3.1 * Math.PI + t * 3.1 * Math.PI, r = 3 + 30 * Math.pow(t, 1.15);
+    pts.push((cx + r * Math.cos(th)).toFixed(1) + " " + (cy + r * Math.sin(th)).toFixed(1)); }
+  const end = [cx + 33, cy];
+  const d = "M" + pts.join(" L") + ` C ${end[0] + 4} ${cy + 40}, ${cx + 10} ${cy + 70}, ${cx - 14} ${cy + 96}`;
+  return `<svg class="${cls || ""}" viewBox="0 0 100 140" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}" stroke-width="3.2"/><circle cx="${cx}" cy="${cy}" r="3.6" stroke-width="3"/></svg>`;
+}
+const koruDot = c => koru().replace('<svg class=""', `<svg class="k" style="stroke:${c}"`).replace(/stroke-width="3.2"/, 'stroke-width="6"').replace(/stroke-width="3"/, 'stroke-width="5"');
+$("koruHero").innerHTML = koru();
+$("paperKoru").innerHTML = koru();
+
 /* static bits */
 $("pearls").innerHTML = Array.from({length: 18}, (_, i) => { const s = 6 + (i * 5) % 12;
   return `<span style="left:${(i * 37 + 7) % 100}%;width:${s}px;height:${s}px;animation-duration:${11 + (i * 7) % 10}s;animation-delay:-${(i * 3.3) % 16}s"></span>`; }).join("");
@@ -591,9 +617,9 @@ function slotHTML(l, s) {
       <div class="txt"><span>${locked ? "Not yet…" : "Open me"}</span><b>${esc(lower(l.title))}</b></div>
     </div></button>`;
 }
-function shelfWrap(key, name, dot, note, inner) {
+function shelfWrap(key, name, dot, note, inner, reo, mean) {
   return `<section class="wrap shelf">
-    <div class="shead"><div><h2 class="h2"><span class="dot" style="background:${dot}"></span>${esc(name)}</h2><p>${esc(note)}</p></div>
+    <div class="shead"><div><h2 class="h2">${koruDot(dot)}${esc(name)}</h2>${reo ? `<p class="reo"><i>${esc(reo)}</i>${esc(mean)}</p>` : ""}<p>${esc(note)}</p></div>
       <div class="nav"><button type="button" data-scroll="${key}" data-dir="-1" aria-label="Previous">${ARROW(0)}</button><button type="button" data-scroll="${key}" data-dir="1" aria-label="Next">${ARROW(1)}</button></div></div>
     <div class="track" id="t-${key}">${inner}</div></section>`;
 }
@@ -610,7 +636,7 @@ function render() {
   if (favList.length) html += shelfWrap("favs", "Saved", "#c0566a", "The ones you wanted to keep close · " + favList.length,
     favList.map(l => slotHTML(l, shelfOf(l.cat))).join(""));
   html += SHELVES.map(s => { const items = LETTERS.filter(l => l.cat === s.id); return items.length ?
-    shelfWrap(s.id, s.name, esc(s.paper), s.note + " · " + items.length + " letters", items.map(l => slotHTML(l, s)).join("")) : ""; }).join("");
+    shelfWrap(s.id, s.name, esc(s.paper), s.note + " · " + items.length + " letters", items.map(l => slotHTML(l, s)).join(""), s.reo, s.mean) : ""; }).join("");
   const ready = VIDEOS.filter(hasVid).length;
   html += `<section class="wrap divider"><h2>Press <em>play.</em></h2><p>Little videos, just from me. ${ready ? ready + " ready to watch, more on the way." : "They're on the way. Check back soon."}</p></section>`;
   html += VIDEO_SHELVES.map(vs => { const items = VIDEOS.filter(v => v.shelf === vs.id); return items.length ?
