@@ -154,6 +154,15 @@ html.night .count{background:var(--panel)}
 .slot .txt span{display:block;font-size:12px;font-weight:700;opacity:.55;margin-bottom:2px}
 .slot .txt b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:19px;line-height:1.18}
 .slot .wax{top:40%}
+.envl.pic::before,.envl.pic::after{display:none}
+.envl.pic{background:#ede6da}
+.envl.pic .ei{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot .cap{display:block;padding:12px 4px 0}
+.slot .cap span{display:block;font-size:12px;font-weight:600;color:#81d8d0;margin-bottom:2px}
+.slot.done .cap span{color:var(--mute)}
+.slot .cap b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:19px;line-height:1.22;color:var(--ink)}
+.slot.done .tag.o{display:none!important}
+.track{align-items:flex-start}
 .tag{position:absolute;top:10px;right:12px;z-index:3;font-size:12px;font-weight:700;color:#2f221d;background:rgba(255,255,255,.75);padding:3px 9px;border-radius:99px;display:none}
 .slot.done .tag.o,.slot.locked .tag.l{display:block}
 .fav{position:absolute;top:10px;left:12px;z-index:3;width:22px;height:22px;display:none}
@@ -558,7 +567,7 @@ const GIFT = {
 };
 /* ===================================================================== */
 
-const KEY = "openmewhen-v1", FKEY = "openmewhen-favs", RKEY = "openmewhen-reply";
+const KEY = "openmewhen-v2", FKEY = "openmewhen-favs-v2", RKEY = "openmewhen-reply";
 const load = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
 const store = (k, v) => { try { localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v)); } catch (e) {} };
 let seen = load(KEY), favs = load(FKEY);
@@ -604,12 +613,12 @@ function slotHTML(l, s) {
   const locked = isLocked(l), d = parseDay(l.unlock);
   const cls = ["slot", seen[l.id] && !locked ? "done" : "", locked ? "locked" : "", favs[l.id] ? "faved" : ""].join(" ");
   return `<button class="${cls}" type="button" data-letter="${esc(l.id)}" aria-label="${esc(l.title)}${locked ? " (locked)" : seen[l.id] ? " (opened)" : ""}">
-    <div class="envl" style="--p:${esc(s.paper)}">
+    <div class="envl pic" style="--p:${esc(s.paper)}">
+      <img class="ei" src="art/env-${esc(seen[l.id] && !locked ? "open" : s.id)}.webp" alt="" loading="lazy">
       <span class="fav">${HEART}</span>
       <span class="tag o">Opened</span><span class="tag l">${locked && d ? "Opens " + esc(fmt(d)) : ""}</span>
-      <span class="wax">${HEART}</span>
-      <div class="txt"><span>${locked ? "Not yet…" : "Open me"}</span><b>${esc(lower(l.title))}</b></div>
-    </div></button>`;
+    </div>
+    <div class="cap"><span>${locked ? "Not yet…" : seen[l.id] ? "Opened · read again" : "Open me"}</span><b>${esc(lower(l.title))}</b></div></button>`;
 }
 function shelfWrap(key, name, dot, note, inner, reo, mean) {
   return `<section class="wrap shelf">
