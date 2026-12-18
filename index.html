@@ -262,8 +262,20 @@ footer .sig{font-family:"Caveat",cursive;font-size:32px;color:var(--rose);displa
 .card2{background:linear-gradient(160deg,rgba(129,216,208,.07),rgba(255,255,255,.02)),var(--panel);border:1px solid rgba(129,216,208,.18);border-radius:24px;padding:22px;position:relative;overflow:hidden}
 .card2 h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:32px;line-height:1.05}
 .card2 p.sm{margin:6px 0 0;color:var(--mute);font-size:14px}
-.sky svg{display:block;width:100%;max-width:360px;margin:14px auto 4px;overflow:visible}
-.sky .done{color:#e3a996}
+.sky{background:radial-gradient(70% 55% at 50% 52%,rgba(150,40,70,.28),transparent 70%),radial-gradient(120% 90% at 50% 40%,#2c2766,#17153a 70%,#100f29);border-color:rgba(190,170,255,.22);text-align:center}
+.sky::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+.sky>*{position:relative}
+.sky .eyebrow{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:21px;line-height:1.25;color:#efe9ff;margin:6px 0 0}
+.sky .eyebrow b{color:#ff8a8a;font-weight:600}
+.sky .rule{width:90px;height:1px;background:rgba(239,233,255,.3);margin:12px auto 0}
+.sky canvas{display:block;width:100%;max-width:380px;aspect-ratio:1;margin:4px auto 0}
+.sky .eq{display:inline-block;margin-top:2px;padding:10px 16px;border:1px solid rgba(239,233,255,.28);border-radius:12px;font:italic 17px/1.3 "Newsreader",Georgia,serif;color:#f3efff;white-space:nowrap;max-width:100%;overflow-x:auto}
+.sky .eq sup{font-size:.62em;font-style:normal}
+.sky .fr{display:inline-flex;flex-direction:column;vertical-align:middle;font-size:.62em;font-style:normal;line-height:1;margin:0 2px;text-align:center}
+.sky .fr i{border-top:1px solid currentColor;font-style:normal}
+.sky .meta{margin-top:10px;font:600 11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#7fe0d6}
+.sky p.sm{color:#b9b3dc;margin-top:12px}
+.sky .done{color:#ffb0a0}
 .miles svg{display:block;width:100%;margin-top:10px;overflow:visible}
 .miles .bob{animation:bob2 3s ease-in-out infinite}
 @keyframes bob2{50%{transform:translateY(-5px)}}
@@ -281,7 +293,13 @@ footer .sig{font-family:"Caveat",cursive;font-size:32px;color:var(--rose);displa
 @keyframes unfold{0%{transform:perspective(900px) rotateX(-80deg) scaleY(.5);opacity:0}60%{transform:perspective(900px) rotateX(8deg);opacity:1}100%{transform:none}}
 </style>
 <section class="wrap" style="margin-bottom:56px">
-  <div class="card2 sky"><h2>Your sky</h2><p class="sm" id="skyTxt"></p><svg id="skySvg" viewBox="-20 -18 40 36" role="img" aria-label="Stars lit by opened letters"></svg></div>
+  <div class="card2 sky">
+    <p class="eyebrow">A mathematical way<br>to say <b>I love you</b></p><div class="rule"></div>
+    <canvas id="skyCv" role="img" aria-label="A glowing 3D heart. One more line lights up with every letter you open."></canvas>
+    <div class="eq">(x<sup>2</sup> + <span class="fr">9<i>4</i></span>y<sup>2</sup> + z<sup>2</sup> − 1)<sup>3</sup> − x<sup>2</sup>z<sup>3</sup> − <span class="fr">9<i>80</i></span>y<sup>2</sup>z<sup>3</sup> = 0</div>
+    <div class="meta">3D HEART · <span id="skyDeg">θ = 000°</span></div>
+    <p class="sm" id="skyTxt"></p>
+  </div>
 </section>
 <footer class="wrap">Every one of these was written with you in mind.<span class="sig" id="footSig"></span></footer>
 
@@ -851,14 +869,64 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && ov.classLi
 }
 
 /* your sky: one star per opened letter, in the shape of a heart */
+/* the math heart: slices of (x²+9/4y²+z²−1)³ − x²z³ − 9/80·y²z³ = 0, one more lights per opened letter */
+const HEART3D = (() => {
+  const F = (x, z) => { const a = x * x + z * z - 1; return a * a * a - x * x * z * z * z; };
+  const base = [];
+  for (let a = 0; a <= 200; a++) {
+    const t = a / 200 * Math.PI * 2, dx = Math.sin(t), dz = Math.cos(t);
+    let lo = 0, hi = 1.6;
+    for (let n = 0; n < 34; n++) { const m = (lo + hi) / 2; F(m * dx, m * dz) < 0 ? lo = m : hi = m; }
+    base.push([lo * dx, lo * dz]);
+  }
+  const S = 13, out = [];
+  for (let k = 0; k < S; k++) {
+    const f = k / (S - 1), sc = 1 - 0.62 * Math.pow(f, 1.25), cz = 0.18 * (1 - sc);
+    const y = (k % 2 ? -1 : 1) * 0.42 * f * (1 - 0.4 * f);
+    out.push({ y, rank: f * 6, pts: base.map(([x, z]) => [x * sc, y, z * sc + cz]) });
+  }
+  return out;
+})();
+const skyCv = $("skyCv"), skyCx = skyCv.getContext("2d");
+let skyLit = 0, skyOn = true, skyT0 = performance.now();
+function paintHeart(now) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1), W = skyCv.clientWidth || 320;
+  if (skyCv.width !== Math.round(W * dpr)) { skyCv.width = skyCv.height = Math.round(W * dpr); }
+  const c = skyCx, s = skyCv.width, sc = s * 0.34;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, s, s);
+  const th = reduce ? 0.09 : Math.sin((now - skyT0) / 4200) * 0.55;
+  const ct = Math.cos(th), st = Math.sin(th), tilt = 0.16;
+  $("skyDeg").textContent = "θ = " + String(Math.round(Math.abs(th) * 180 / Math.PI)).padStart(3, "0") + "°";
+  c.strokeStyle = "rgba(255,255,255,.08)"; c.lineWidth = dpr;
+  c.beginPath(); c.moveTo(s / 2, s * .06); c.lineTo(s / 2, s * .94); c.moveTo(s * .08, s * .52); c.lineTo(s * .92, s * .52); c.stroke();
+  const order = HEART3D.map((h, i) => ({ h, i, d: h.y * ct })).sort((p, q) => p.d - q.d);
+  c.lineJoin = "round"; c.globalCompositeOperation = "lighter";
+  for (const { h, i } of order) {
+    const on = i < skyLit, f = h.rank / 6;
+    const col = on ? `hsl(${48 - f * 46},${95 - f * 10}%,${66 - f * 6}%)` : "rgba(200,190,255,.13)";
+    c.beginPath();
+    h.pts.forEach(([x, y, z], n) => {
+      const X = x * ct - y * st, Y = x * st + y * ct, Z = z * Math.cos(tilt) - Y * Math.sin(tilt);
+      const px = s / 2 + X * sc, py = s * .53 - Z * sc;
+      n ? c.lineTo(px, py) : c.moveTo(px, py);
+    });
+    c.closePath();
+    if (on) { c.shadowColor = col; c.shadowBlur = 9 * dpr; c.strokeStyle = col; c.globalAlpha = .9; c.lineWidth = 1.5 * dpr; }
+    else { c.shadowBlur = 0; c.strokeStyle = col; c.globalAlpha = 1; c.lineWidth = dpr; }
+    c.stroke();
+  }
+  c.globalAlpha = 1; c.shadowBlur = 0; c.globalCompositeOperation = "source-over";
+  if (skyLit) { const g = c.createRadialGradient(s / 2, s * .55, 0, s / 2, s * .55, s * .2); g.addColorStop(0, "rgba(200,30,50,.35)"); g.addColorStop(1, "rgba(200,30,50,0)"); c.fillStyle = g; c.fillRect(0, 0, s, s); }
+}
+function skyLoop(now) { if (skyOn) paintHeart(now); if (!reduce) requestAnimationFrame(skyLoop); }
+if ("IntersectionObserver" in window) new IntersectionObserver(e => { skyOn = e[0].isIntersecting; }).observe(skyCv);
+requestAnimationFrame(skyLoop);
+addEventListener("resize", () => paintHeart(performance.now()));
 function drawSky() {
   const N = LETTERS.length, lit = LETTERS.filter(l => seen[l.id]).length;
-  const pts = Array.from({length: N}, (_, i) => { const t = (i / N) * Math.PI * 2; return [16 * Math.sin(t) ** 3, -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))].map(v => +(v * .95).toFixed(2)); });
-  const line = pts.slice(0, lit).map(p => p.join(",")).join(" ");
-  $("skySvg").innerHTML = `<defs><filter id="gl"><feGaussianBlur stdDeviation=".35"/></filter></defs>` +
-    (lit > 1 ? `<polyline points="${line}${lit === N ? " " + pts[0].join(",") : ""}" fill="none" stroke="#e3a996" stroke-width=".14" opacity=".55"/>` : "") +
-    pts.map((p, i) => i < lit ? `<circle cx="${p[0]}" cy="${p[1]}" r=".7" fill="#fff" opacity=".7" filter="url(#gl)"/><circle cx="${p[0]}" cy="${p[1]}" r=".36" fill="#fff"/>` : `<circle cx="${p[0]}" cy="${p[1]}" r=".32" fill="rgba(255,255,255,.22)"/>`).join("");
-  $("skyTxt").innerHTML = lit === N ? '<span class="done">Every star is lit. That\'s every letter, and all of my heart.</span>' : `${lit} of ${N} stars lit. Every letter you open lights one more.`;
+  skyLit = lit === 0 ? 0 : Math.max(1, Math.ceil(lit / N * HEART3D.length));
+  paintHeart(performance.now());
+  $("skyTxt").innerHTML = lit === N ? '<span class="done">Every line is lit. That\'s every letter, and all of my heart.</span>' : `${lit} of ${N} letters opened. Every one lights up a little more of my heart.`;
 }
 
 /* a soft paper rustle (only after she taps; quiet) */
