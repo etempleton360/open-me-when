@@ -291,22 +291,9 @@ footer .sig{font-family:"Caveat",cursive;font-size:32px;color:var(--rose);displa
 .reason small{display:block;font-family:"Instrument Sans",sans-serif;font-size:12px;font-weight:700;color:#9a8b80;margin-bottom:6px}
 @keyframes unfold{0%{transform:perspective(900px) rotateX(-80deg) scaleY(.5);opacity:0}60%{transform:perspective(900px) rotateX(8deg);opacity:1}100%{transform:none}}
 </style>
-<section class="wrap duo">
+<section class="wrap" style="margin-bottom:56px">
   <div class="card2 sky"><h2>Your sky</h2><p class="sm" id="skyTxt"></p><svg id="skySvg" viewBox="-20 -18 40 36" role="img" aria-label="Stars lit by opened letters"></svg></div>
-  <div class="card2 miles"><h2>The miles between us</h2><p class="big" id="milesBig"></p><svg id="milesSvg" viewBox="0 0 320 150" role="img" aria-label="Distance between us"></svg><p class="sm" id="milesSm"></p></div>
 </section>
-<section class="wrap"><div class="card2 jar">
-  <button class="jarbtn" id="jarBtn" type="button" aria-label="Pull a reason from the jar"><img src="art/jar.webp" alt=""></button>
-  <div><h2>Reasons I love you</h2><p class="sm">Tap the jar. A new one every time.</p><div class="reason" id="reason" aria-live="polite"></div></div>
-</div></section>
-<section class="wrap"><div class="reply">
-  <img class="penart" src="art/pen.webp" alt="" aria-hidden="true">
-  <h2 class="h2">Write back to Eddie</h2>
-  <p>Say whatever you want. Tap Copy, then paste it into a text to me. It stays saved here until you clear it.</p>
-  <label for="replyBox" style="position:absolute;left:-9999px">Your message to Eddie</label>
-  <textarea id="replyBox" placeholder="Dear Eddie…"></textarea>
-  <div class="row"><button id="copyBtn" type="button">Copy my message</button><span class="msg" id="copyMsg" aria-live="polite"></span></div>
-</div></section>
 <footer class="wrap">Every one of these was written with you in mind.<span class="sig" id="footSig"></span></footer>
 
 <style>
@@ -412,41 +399,9 @@ html.night .ov{background:rgba(6,16,17,.88)}
 const NAME = "Eddie";
 const SIGN_OFF = "Arohanui, Eddie";
 const NEXT_VISIT = "";
-// The miles card: where you are, where she is, and roughly how far.
-const MY_CITY = "Philadelphia";
-const HER_CITY = "California";
-const MILES = 2400;
 // Special days as "MM-DD" (e.g. "07-14"). Confetti and a note show on that day.
 const BIRTHDAY = "";
 const ANNIVERSARY = "";
-
-// Reasons in the jar. Edit, delete or add as many as you like.
-const REASONS = [
-  "Your kind heart. It's the first thing anyone notices about you.",
-  "The way you take care of Dean.",
-  "How you show up for everyone, even when you're running on empty.",
-  "Your laugh.",
-  "You make ordinary days feel like they count.",
-  "How strong you are, without ever needing to announce it.",
-  "How much you love your truck.",
-  "You'd destroy me at squash, and I'd still cheer for you.",
-  "Your caramel latte order. I'll never forget it.",
-  "The way you light up talking about home.",
-  "You chose me.",
-  "How patient you are, even when you're out of patience.",
-  "Your hair. Yes, even when it's tangled.",
-  "You make me want to be better.",
-  "How you can turn a bad day around.",
-  "The way you wear your pearls.",
-  "You eat pineapple with Tabasco and defend it.",
-  "The way you say my name.",
-  "How safe I feel with you.",
-  "Every late-night call.",
-  "You make the distance feel smaller.",
-  "You're the best mom I know.",
-  "You always have room for dessert.",
-  "The future I see when I look at you."
-];
 
 const SHELVES = [
   { id: "hard",    reo: "Kia kaha", mean: "stay strong", name: "For the hard days",   note: "When today took more than it gave.",    paper: "#9fe0d8" },
@@ -902,16 +857,6 @@ $("fold").addEventListener("click", close);
 scene.addEventListener("click", e => { if (e.target === scene && scene.classList.contains("read")) close(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && ov.classList.contains("on")) close(); });
 
-const box = $("replyBox");
-try { box.value = localStorage.getItem(RKEY) || ""; } catch (e) {}
-box.addEventListener("input", () => store(RKEY, box.value));
-$("copyBtn").addEventListener("click", async () => {
-  const txt = box.value.trim();
-  if (!txt) { $("copyMsg").textContent = "Write something first ♡"; return; }
-  try { await navigator.clipboard.writeText(txt); $("copyMsg").textContent = "Copied. Now paste it in a text to " + NAME + "."; }
-  catch (e) { box.focus(); box.select(); $("copyMsg").textContent = "Selected. Tap Copy from the menu, then paste it in a text."; }
-});
-
 /* time of day (her phone's clock) */
 {
   const h = new Date().getHours(), hero = $("hero");
@@ -924,14 +869,10 @@ $("copyBtn").addEventListener("click", async () => {
 {
   const t = today(), md = String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
   const forced = location.hash.slice(1);
-  const xmas = (t.getMonth() === 11 && t.getDate() >= 24 && t.getDate() <= 26) || forced === "xmas";
   const bday = (BIRTHDAY && md === BIRTHDAY) || forced === "birthday";
   const anniv = (ANNIVERSARY && md === ANNIVERSARY) || forced === "anniversary";
   const fx = $("petals");
-  if (xmas) {
-    $("xmas").classList.add("on");
-    if (!reduce) fx.innerHTML = Array.from({length: 16}, (_, i) => `<img src="art/pohu-flower.webp" alt="" style="left:${(i * 37 + 5) % 100}%;width:${26 + (i % 4) * 10}px;animation-duration:${9 + (i * 5) % 8}s;animation-delay:-${(i * 2.3) % 14}s">`).join("");
-  } else if (bday || anniv) {
+  if (bday || anniv) {
     $("xmas").classList.add("on");
     $("xmasT").textContent = bday ? "Happy birthday, Sayang" : "Happy anniversary, Sayang";
     $("xmasP").textContent = bday ? "Today is all about you. Open your birthday letter." : "Another year of us. Open our anniversary letter.";
@@ -949,36 +890,6 @@ function drawSky() {
     (lit > 1 ? `<polyline points="${line}${lit === N ? " " + pts[0].join(",") : ""}" fill="none" stroke="#e3a996" stroke-width=".14" opacity=".55"/>` : "") +
     pts.map((p, i) => i < lit ? `<circle cx="${p[0]}" cy="${p[1]}" r=".7" fill="#fff" opacity=".7" filter="url(#gl)"/><circle cx="${p[0]}" cy="${p[1]}" r=".36" fill="#fff"/>` : `<circle cx="${p[0]}" cy="${p[1]}" r=".32" fill="rgba(255,255,255,.22)"/>`).join("");
   $("skyTxt").innerHTML = lit === N ? '<span class="done">Every star is lit. That\'s every letter, and all of my heart.</span>' : `${lit} of ${N} stars lit. Every letter you open lights one more.`;
-}
-
-/* the miles between us */
-{
-  const v = parseDay(NEXT_VISIT), days = v ? Math.round((v - today()) / 864e5) : null;
-  const prog = days === null || days < 0 ? 0.5 : Math.max(0.06, Math.min(1, 1 - days / 60));
-  const P0 = [290, 112], C = [160, -10], P1 = [30, 112];
-  const at = t => [(1 - t) ** 2 * P0[0] + 2 * (1 - t) * t * C[0] + t * t * P1[0], (1 - t) ** 2 * P0[1] + 2 * (1 - t) * t * C[1] + t * t * P1[1]];
-  const [x, y] = at(prog), [x2, y2] = at(Math.min(1, prog + .01)), ang = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI;
-  $("milesSvg").innerHTML = `<path d="M${P0} Q${C} ${P1}" fill="none" stroke="#e3a996" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" opacity=".7"/>
-    <circle cx="${P1[0]}" cy="${P1[1]}" r="12" fill="rgba(129,216,208,.18)"/><circle cx="${P1[0]}" cy="${P1[1]}" r="5" fill="#81d8d0"/>
-    <circle cx="${P0[0]}" cy="${P0[1]}" r="12" fill="rgba(227,169,150,.18)"/><circle cx="${P0[0]}" cy="${P0[1]}" r="5" fill="#e3a996"/>
-    <text x="${P1[0]}" y="140" text-anchor="middle" fill="#b7cdca" font-size="12" font-family="Instrument Sans,sans-serif" font-weight="600">${esc(HER_CITY)}</text>
-    <text x="${P0[0]}" y="140" text-anchor="middle" fill="#b7cdca" font-size="12" font-family="Instrument Sans,sans-serif" font-weight="600">${esc(MY_CITY)}</text>
-    <g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})"><g class="${days === null ? "bob" : ""}"><path d="M12 0 L-9 -8 L-4 0 L-9 8 Z" fill="#f4ede2"/><path d="M-4 0 L12 0" stroke="#81d8d0" stroke-width="1.2"/></g></g>`;
-  $("milesBig").textContent = `${MILES.toLocaleString()} miles, and I'm still right here.`;
-  $("milesSm").textContent = days === null || days < 0 ? "Tell me when, and this little plane starts flying." : days === 0 ? "The plane lands today." : `${days} ${days === 1 ? "day" : "days"} until the plane lands.`;
-}
-
-/* jar of reasons */
-{
-  let bag = [];
-  $("jarBtn").addEventListener("click", () => {
-    if (!bag.length) bag = REASONS.map((_, i) => i).sort(() => Math.random() - .5);
-    const i = bag.pop(), r = $("reason");
-    $("jarBtn").classList.remove("shake"); void $("jarBtn").offsetWidth; $("jarBtn").classList.add("shake");
-    r.classList.remove("on"); void r.offsetWidth;
-    r.innerHTML = `<small>Reason ${i + 1} of ${REASONS.length}</small>`; r.append(REASONS[i]); r.classList.add("on");
-    rustle();
-  });
 }
 
 /* a soft paper rustle (only after she taps; quiet) */
