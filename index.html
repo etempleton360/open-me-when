@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" href="art/favicon.png">
 <script>document.documentElement.classList.add("night")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Instrument+Sans:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Instrument+Sans:wght@400;500;600;700&family=Caveat:wght@600&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#fbf8f3;--hero:#81d8d0;--hero2:#a9e6df;--heroInk:#123b3a;--panel:#fff;--panel2:#f4efe8;--line:#e8dfd3;--ink:#3a2a24;--soft:#6b5a52;--mute:#94867d;--rose:#c98b7a;--rose2:#e8b4a3;--paper:#fffdf8;--pink:#3a2a24;--btn:#3a2a24;--btnInk:#fff;--shadow:rgba(58,42,36,.28)}
 html.night{color-scheme:dark;--bg:#07130f;--hero:#0a2419;--hero2:#0f3a2c;--heroInk:#eef8f4;--panel:#0f231c;--panel2:#152e25;--line:#22433a;--ink:#eef7f3;--soft:#b6cdc4;--mute:#88a69a;--rose:#e3a996;--rose2:#e8b4a3;--paper:#f6efe4;--btn:#81d8d0;--btnInk:#07130f;--shadow:rgba(0,0,0,.6);--pounamu:#3f9b7a}
@@ -328,7 +328,25 @@ html.night .ov{background:rgba(6,16,17,.88)}
 .acts .a1{background:#81d8d0;color:#123b3a}
 .acts .a2{background:rgba(255,255,255,.92);color:#3a2a24}
 .acts .a3.on{background:#f7c9cf;color:#8a2c3c}
+.dtile{position:relative;aspect-ratio:7/5;border-radius:20px;overflow:hidden;background:radial-gradient(90% 80% at 50% 45%,color-mix(in srgb,var(--c) 22%,#1f3b3a),#16302e);border:3px solid var(--c);box-shadow:0 18px 36px -14px var(--shadow)}
+.dtile img{position:absolute;inset:6% 4% 0;width:92%;height:94%;object-fit:contain}
+.dtile .paw{position:absolute;right:10px;top:10px;width:46px;height:46px;border-radius:50%;background:var(--c);display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.3);transition:transform .3s,opacity .3s}
+.dtile .paw svg{width:26px;height:26px;fill:#2a3b39}
+.dslot.done .paw{opacity:.45;transform:scale(.85)}
+.dslot .tag{position:absolute;left:12px;top:12px;display:none;background:rgba(255,255,255,.9);color:#2f221d;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.dslot.done .tag{display:block}
+.dslot .cap span{color:var(--c)}
+.paper .pic{display:none}
+.paper.kid .pic{display:block;margin:-10px -8px 18px;border-radius:16px;background:radial-gradient(90% 80% at 50% 45%,#2a4a47,#16302e);aspect-ratio:7/5;overflow:hidden}
+.paper.kid .pic img{width:100%;height:100%;object-fit:contain;padding:4% 4% 0}
+.paper.kid h2{font-family:"Fredoka",system-ui,sans-serif;font-weight:600;font-size:clamp(30px,8vw,38px);line-height:1.1}
+.paper.kid .body{font-family:"Fredoka",system-ui,sans-serif;font-weight:500;font-size:22px;line-height:1.55}
+.paper.kid .body::first-letter{font:inherit;float:none;margin:0;color:inherit}
+.paper.kid .stamp,.paper.kid .pk{display:none}
+.paper .footp{display:none}
+.paper.kid .footp{display:block;position:absolute;right:20px;bottom:12px;width:54px;height:54px;transform:rotate(14deg);fill:#7fbfb6;opacity:.9}
 </style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="dinofoot" viewBox="0 0 64 64"><ellipse cx="32" cy="18" rx="5.5" ry="13"/><ellipse cx="17" cy="25" rx="5" ry="12" transform="rotate(-34 17 25)"/><ellipse cx="47" cy="25" rx="5" ry="12" transform="rotate(34 47 25)"/><path d="M32 33c8 0 14 6 14 13s-6 13-14 13-14-6-14-13 6-13 14-13z"/></symbol></svg>
 <div class="ov" id="ov" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pTitle">
   <button class="x" id="xBtn" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="scene" id="scene">
@@ -340,7 +358,8 @@ html.night .ov{background:rgba(6,16,17,.88)}
       <div class="sparks" id="sparks"></div>
     </div>
     <div class="sheet" id="sheet">
-      <article class="paper">
+      <article class="paper" id="paper">
+        <div class="pic" id="pPic"></div>
         <span class="pk" aria-hidden="true"><img src="art/koru.webp" alt=""></span>
         <p class="cat"><i></i><span id="pCat"></span></p>
         <h2 id="pTitle"></h2>
@@ -348,6 +367,7 @@ html.night .ov{background:rgba(6,16,17,.88)}
         <div id="pVideo"></div>
         <p class="sig" id="pSig"></p>
         <img class="stamp" src="art/seal-ev.webp" alt="" aria-hidden="true">
+        <svg class="footp" viewBox="0 0 64 64" aria-hidden="true"><use href="#dinofoot"/></svg>
       </article>
       <div class="acts">
         <button class="a1" id="another" type="button">Open another</button>
@@ -554,6 +574,19 @@ const LETTERS = [
     letter: "Midnight kiss, delivered by letter. Consider yourself kissed.\n\nThis year, I want more time with you, more trips, more laughing, and fewer miles.\n\nHappy New Year, Viv. You're my favorite part of every year." }
 ];
 
+// Letters for Dean, written to be read out loud to him. "pic" is dino, cow, truck or all.
+const DEAN = [
+  { id: "d-bed", pic: "dino", color: "#c3baf0", when: "Before bed", title: "Goodnight, Dino Dean",
+    letter: "Hi Dino Dean! It's Eddie.\n\nIs it bedtime already? The big dinos are going to sleep too. They brush their teeth, they get their blankie, and they cuddle up tight.\n\nCan you give Mama a big hug for me?\n\nNow let's do one quiet little roar together. Ready? Roarrr.\n\nNight night, buddy." },
+  { id: "d-grumpy", pic: "cow", color: "#ffd98a", when: "For a grumpy day", title: "The fluffy cow says moo",
+    letter: "Uh oh. Is somebody feeling grumpy?\n\nThe fluffy highland cow gets grumpy sometimes too. When he does, he shakes his big fluffy hair. Shake, shake, shake! Then he feels a little better.\n\nCan you shake, shake, shake like the cow? Now say a great big MOO!\n\nI love you, even on grumpy days." },
+  { id: "d-brave", pic: "truck", color: "#f7b8b0", when: "For a big brave day", title: "Brave like a fire truck",
+    letter: "Hey Dean! Today is a big day.\n\nFire trucks are brave. They go WEE-OOO, WEE-OOO and drive right up to help.\n\nYou are brave too. Even when something is new, or a little bit scary, you can do it. Mama is right there with you.\n\nI'm so proud of you, buddy. WEE-OOO!" },
+  { id: "d-pancake", pic: "all", color: "#9fe0d8", when: "For a pancake morning", title: "Pancakes for dinos",
+    letter: "Good morning, Dino Dean!\n\nGuess what dinos eat for breakfast? PANCAKES! Big, tall stacks of pancakes. And nuggets for lunch. Yum, yum, yum.\n\nWhat do you want to eat today? Eat it all up so you get big and strong like a dino.\n\nThen go find the fastest slide in the world. Have so much fun today!" }
+];
+const DEAN_SIGN = "Love, Eddie";
+
 const VIDEO_SHELVES = [
   { id: "every",   name: "Every day",        note: "For ordinary days that need me.",      a: "#a9e6df", b: "#6fcac1" },
   { id: "aboutus", name: "About us",         note: "Our story, told by me.",               a: "#ffd6cf", b: "#f2a69c" },
@@ -707,6 +740,15 @@ function vidSlot(v, vs) {
       <div class="vt"><span>${ok ? "Video" : "Coming soon"}</span><b>${esc(v.title)}</b></div></div></button>`;
 }
 
+const FOOT = '<svg viewBox="0 0 64 64"><use href="#dinofoot"/></svg>';
+function deanShelf() {
+  if (!DEAN.length) return "";
+  return shelfWrap("dean", "For Dino Dean", "#9fe0d8", "Little letters to read out loud to him · " + DEAN.length,
+    DEAN.map(d => `<button class="slot dslot${seen[d.id] ? " done" : ""}" type="button" data-dean="${esc(d.id)}" style="--c:${esc(d.color)}">
+      <div class="dtile"><img src="art/d-${esc(d.pic)}.webp" alt="" loading="lazy"><span class="paw">${FOOT}</span><span class="tag">Read</span></div>
+      <div class="cap"><span>${esc(d.when)}</span><b>${esc(d.title)}</b></div></button>`).join(""));
+}
+
 function render() {
   const favList = LETTERS.filter(l => favs[l.id]);
   let html = "";
@@ -717,7 +759,7 @@ function render() {
   const ready = VIDEOS.filter(hasVid).length;
   html += `<section class="wrap divider"><h2>Press <em>play.</em></h2><p>Little videos, just from me. ${ready ? ready + " ready to watch, more on the way." : "They're on the way. Check back soon."}</p></section>`;
   html += VIDEO_SHELVES.map(vs => { const items = VIDEOS.filter(v => v.shelf === vs.id); return items.length ?
-    shelfWrap("v-" + vs.id, vs.name, esc(vs.b), vs.note, items.map(v => vidSlot(v, vs)).join("")) : ""; }).join("");
+    shelfWrap("v-" + vs.id, vs.name, esc(vs.b), vs.note, items.map(v => vidSlot(v, vs)).join("")) + (vs.id === "deanv" ? deanShelf() : "") : ""; }).join("");
   $("shelves").innerHTML = html;
   const total = LETTERS.length, n = LETTERS.filter(l => seen[l.id]).length;
   $("ringNum").textContent = n + " / " + total;
@@ -763,6 +805,7 @@ function syncFav() {
 }
 
 function openLetter(l, isGift) {
+  kidMode(false);
   if (!isGift && isLocked(l)) {
     currentId = null;
     $("pCat").textContent = "Not yet…";
@@ -786,7 +829,25 @@ function openLetter(l, isGift) {
   if (!seen[l.id]) { seen[l.id] = true; store(KEY, seen); timers.push(setTimeout(render, wait)); }
 }
 
+function kidMode(on, pic) {
+  $("paper").classList.toggle("kid", on);
+  $("pPic").innerHTML = on ? `<img src="art/d-${esc(pic)}.webp" alt="">` : "";
+  $("stageWax").innerHTML = on ? `<span style="display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#9fe0d8"><svg viewBox="0 0 64 64" style="width:60%;height:60%;fill:#2a3b39"><use href="#dinofoot"/></svg></span>` : '<img src="art/seal-ev.webp" alt="" style="width:100%;height:auto;display:block">';
+}
+function openDean(d) {
+  kidMode(true, d.pic);
+  currentId = null;
+  $("pCat").textContent = "For Dino Dean · read it out loud";
+  $("pTitle").textContent = d.title;
+  $("pBody").textContent = d.letter;
+  $("pVideo").innerHTML = "";
+  $("pSig").textContent = DEAN_SIGN;
+  $("another").hidden = true; $("favBtn").hidden = true;
+  const wait = show(d.color, true);
+  if (!seen[d.id]) { seen[d.id] = true; store(KEY, seen); timers.push(setTimeout(render, wait)); }
+}
 function openVideo(v) {
+  kidMode(false);
   const ok = hasVid(v), vs = VIDEO_SHELVES.find(s => s.id === v.shelf) || VIDEO_SHELVES[0];
   currentId = null;
   $("pCat").textContent = "Press play · " + vs.name;
@@ -821,6 +882,8 @@ document.addEventListener("click", e => {
   if (mb) { const l = pickFrom(MOODS[mb.dataset.mood].ids.map(byId)); if (l) openLetter(l, false); return; }
   const lb = e.target.closest("[data-letter]");
   if (lb) { const l = byId(lb.dataset.letter); if (l) openLetter(l, false); return; }
+  const db = e.target.closest("[data-dean]");
+  if (db) { const d = DEAN.find(x => x.id === db.dataset.dean); if (d) openDean(d); return; }
   const vb = e.target.closest("[data-video]");
   if (vb) { const v = VIDEOS.find(x => x.id === vb.dataset.video); if (v) openVideo(v); }
 });
