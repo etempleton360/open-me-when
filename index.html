@@ -586,12 +586,12 @@ const DEAN = [
     letter: "Good morning, Dino Dean!\n\nGuess what dinos eat for breakfast? PANCAKES! Big, tall stacks of pancakes. And nuggets for lunch. Yum, yum, yum.\n\nWhat do you want to eat today? Eat it all up so you get big and strong like a dino.\n\nThen go find the fastest slide in the world. Have so much fun today!" }
 ];
 const DEAN_SIGN = "Love, Eddie";
+const DEAN_VS = { id: "deanv", name: "For Dino Dean", a: "#cfe6ff", b: "#93c1f5" };
 
 const VIDEO_SHELVES = [
   { id: "every",   name: "Every day",        note: "For ordinary days that need me.",      a: "#a9e6df", b: "#6fcac1" },
   { id: "aboutus", name: "About us",         note: "Our story, told by me.",               a: "#ffd6cf", b: "#f2a69c" },
   { id: "silly",   name: "Just being silly", note: "Because you deserve to laugh.",        a: "#ffe9a8", b: "#ffc766" },
-  { id: "deanv",   name: "For Dean",         note: "So he knows me too.",                  a: "#cfe6ff", b: "#93c1f5" },
   { id: "dates",   name: "For special days", note: "Save these for the right moment.",     a: "#f5d6c8", b: "#d99a86" }
 ];
 
@@ -621,9 +621,9 @@ const VIDEOS = [
   { id: "v20", shelf: "silly",   youtubeId: "YOUR_VIDEO_ID_20", file: "", title: "Our love story: the trailer",     note: "Dramatic narrator voice. In theaters never." },
   { id: "v21", shelf: "silly",   youtubeId: "YOUR_VIDEO_ID_21", file: "", title: "Reacting to our old photos",      note: "Some of these are rough. Mostly mine." },
 
-  { id: "v7",  shelf: "deanv",   youtubeId: "YOUR_VIDEO_ID_7",  file: "", title: "A message just for Dean",         note: "For when he asks where I am." },
-  { id: "v22", shelf: "deanv",   youtubeId: "YOUR_VIDEO_ID_22", file: "", title: "A bedtime story for Dean",        note: "Watch it together at bedtime." },
-  { id: "v23", shelf: "deanv",   youtubeId: "YOUR_VIDEO_ID_23", file: "", title: "Fire trucks and big dinos",       note: "His favorite things, narrated by me. Clapping encouraged." },
+  { id: "v7",  shelf: "dean",    youtubeId: "YOUR_VIDEO_ID_7",  file: "", title: "A message just for Dean",         note: "For when he asks where I am." },
+  { id: "v22", shelf: "dean",    youtubeId: "YOUR_VIDEO_ID_22", file: "", title: "A bedtime story for Dean",        note: "Watch it together at bedtime." },
+  { id: "v23", shelf: "dean",    youtubeId: "YOUR_VIDEO_ID_23", file: "", title: "Fire trucks and big dinos",       note: "His favorite things, narrated by me. Clapping encouraged." },
 
   { id: "v24", shelf: "dates",   youtubeId: "YOUR_VIDEO_ID_24", file: "", title: "Happy birthday",                  note: "Save this one for the day." },
   { id: "v25", shelf: "dates",   youtubeId: "YOUR_VIDEO_ID_25", file: "", title: "Happy anniversary",               note: "For our day." },
@@ -743,10 +743,11 @@ function vidSlot(v, vs) {
 const FOOT = '<svg viewBox="0 0 64 64"><use href="#dinofoot"/></svg>';
 function deanShelf() {
   if (!DEAN.length) return "";
-  return shelfWrap("dean", "For Dino Dean", "#9fe0d8", "Little letters to read out loud to him · " + DEAN.length,
+  const dv = VIDEOS.filter(v => v.shelf === "dean");
+  return shelfWrap("dean", "For Dino Dean", "#9fe0d8", "Little letters to read out loud, and videos to watch together",
     DEAN.map(d => `<button class="slot dslot${seen[d.id] ? " done" : ""}" type="button" data-dean="${esc(d.id)}" style="--c:${esc(d.color)}">
       <div class="dtile"><img src="art/d-${esc(d.pic)}.webp" alt="" loading="lazy"><span class="paw">${FOOT}</span><span class="tag">Read</span></div>
-      <div class="cap"><span>${esc(d.when)}</span><b>${esc(d.title)}</b></div></button>`).join(""));
+      <div class="cap"><span>${esc(d.when)}</span><b>${esc(d.title)}</b></div></button>`).join("") + dv.map(v => vidSlot(v, DEAN_VS)).join(""));
 }
 
 function render() {
@@ -756,10 +757,11 @@ function render() {
     favList.map(l => slotHTML(l, shelfOf(l.cat))).join(""));
   html += SHELVES.map(s => { const items = LETTERS.filter(l => l.cat === s.id); return items.length ?
     shelfWrap(s.id, s.name, esc(s.paper), s.note + " · " + items.length + " letters", items.map(l => slotHTML(l, s)).join(""), s.reo, s.mean) : ""; }).join("");
+  html += deanShelf();
   const ready = VIDEOS.filter(hasVid).length;
   html += `<section class="wrap divider"><h2>Press <em>play.</em></h2><p>Little videos, just from me. ${ready ? ready + " ready to watch, more on the way." : "They're on the way. Check back soon."}</p></section>`;
   html += VIDEO_SHELVES.map(vs => { const items = VIDEOS.filter(v => v.shelf === vs.id); return items.length ?
-    shelfWrap("v-" + vs.id, vs.name, esc(vs.b), vs.note, items.map(v => vidSlot(v, vs)).join("")) + (vs.id === "deanv" ? deanShelf() : "") : ""; }).join("");
+    shelfWrap("v-" + vs.id, vs.name, esc(vs.b), vs.note, items.map(v => vidSlot(v, vs)).join("")) : ""; }).join("");
   $("shelves").innerHTML = html;
   const total = LETTERS.length, n = LETTERS.filter(l => seen[l.id]).length;
   $("ringNum").textContent = n + " / " + total;
@@ -848,7 +850,7 @@ function openDean(d) {
 }
 function openVideo(v) {
   kidMode(false);
-  const ok = hasVid(v), vs = VIDEO_SHELVES.find(s => s.id === v.shelf) || VIDEO_SHELVES[0];
+  const ok = hasVid(v), vs = VIDEO_SHELVES.find(s => s.id === v.shelf) || (v.shelf === "dean" ? DEAN_VS : VIDEO_SHELVES[0]);
   currentId = null;
   $("pCat").textContent = "Press play · " + vs.name;
   $("pTitle").textContent = v.title;
