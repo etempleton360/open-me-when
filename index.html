@@ -345,6 +345,24 @@ html.night .ov{background:rgba(6,16,17,.88)}
 .paper.kid .stamp,.paper.kid .pk{display:none}
 .paper .footp{display:none}
 .paper.kid .footp{display:block;position:absolute;right:20px;bottom:12px;width:54px;height:54px;transform:rotate(14deg);fill:#7fbfb6;opacity:.9}
+
+/* gold sheen on shelf titles */
+.shead h2.h2,html.night .shead h2.h2{background:linear-gradient(100deg,#f0d8a6 0%,#d4a45c 28%,#fff0d2 42%,#d4a45c 56%,#ecd2a0 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 11s ease-in-out infinite}
+@keyframes sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+/* soft glint on sealed wax */
+.glint{position:absolute;left:50%;top:58.4%;width:17.6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;pointer-events:none;z-index:2}
+.glint::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 38%,rgba(255,236,220,.6) 50%,transparent 62%);transform:translateX(-120%);animation:glint 8s ease-in-out infinite;animation-delay:inherit}
+@keyframes glint{0%,72%{transform:translateX(-120%)}88%,100%{transform:translateX(120%)}}
+/* real paper: grain, warm edges, slightly uneven corners */
+.paper{border-radius:12px 9px 14px 8px / 9px 13px 8px 12px}
+.paper::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .25 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.22;box-shadow:inset 0 0 38px rgba(140,100,55,.22),inset 0 0 6px rgba(120,85,45,.25);mix-blend-mode:multiply}
+/* words fade in, then the signature writes itself */
+.paper .body p{margin:0}
+.paper .body p+p{margin-top:1.7em}
+.scene.read .paper .body p{animation:inkin .9s ease both;animation-delay:calc(.35s + var(--i) * .2s)}
+@keyframes inkin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.scene.read .paper .sig{animation:write 1.7s cubic-bezier(.45,.05,.4,1) both;animation-delay:calc(.6s + var(--n,0) * .2s)}
+@keyframes write{from{clip-path:inset(-20% 100% -30% 0)}to{clip-path:inset(-20% -5% -30% 0)}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="dinofoot" viewBox="0 0 64 64"><ellipse cx="32" cy="18" rx="5.5" ry="13"/><ellipse cx="17" cy="25" rx="5" ry="12" transform="rotate(-34 17 25)"/><ellipse cx="47" cy="25" rx="5" ry="12" transform="rotate(34 47 25)"/><path d="M32 33c8 0 14 6 14 13s-6 13-14 13-14-6-14-13 6-13 14-13z"/></symbol></svg>
 <div class="ov" id="ov" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pTitle">
@@ -722,7 +740,7 @@ function slotHTML(l, s) {
   return `<button class="${cls}" type="button" data-letter="${esc(l.id)}" aria-label="${esc(l.title)}${locked ? " (locked)" : seen[l.id] ? " (opened)" : ""}">
     <div class="envl pic" style="--p:${esc(s.paper)}">
       <img class="ei" src="art/env-${esc(seen[l.id] && !locked ? "open" : s.id)}.webp" alt="" loading="lazy">
-      <span class="fav">${HEART}</span>
+      ${!seen[l.id] && !locked ? `<span class="glint" style="animation-delay:-${(l.id.length * 1.37 % 8).toFixed(2)}s"></span>` : ""}<span class="fav">${HEART}</span>
       <span class="tag o">Opened</span><span class="tag l">${locked && d ? "Opens " + esc(fmt(d)) : ""}</span>
     </div>
     <div class="cap"><span>${locked ? "Not yet…" : seen[l.id] ? "Opened · read again" : "Open me"}</span><b>${esc(lower(l.title))}</b></div></button>`;
@@ -799,6 +817,12 @@ function show(paper, animate) {
   return fast ? 0 : 2050;
 }
 
+function setBody(text) {
+  const parts = String(text).split(/\n\s*\n/);
+  $("pBody").innerHTML = parts.map((t, i) => `<p style="--i:${Math.min(i, 10)}">${esc(t)}</p>`).join("");
+  $("pSig").style.setProperty("--n", Math.min(parts.length, 11));
+}
+
 function syncFav() {
   const on = !!favs[currentId];
   $("favBtn").textContent = on ? "♥ Saved" : "♡ Save";
@@ -821,7 +845,7 @@ function openLetter(l, isGift) {
   currentId = isGift ? null : l.id;
   $("pCat").textContent = s.name;
   $("pTitle").textContent = l.title;
-  $("pBody").textContent = l.letter;
+  setBody(l.letter);
   $("pVideo").innerHTML = videoBlock(l);
   $("pSig").textContent = l.sign || SIGN_OFF;
   $("another").hidden = false;
@@ -841,7 +865,7 @@ function openDean(d) {
   currentId = null;
   $("pCat").textContent = "For Dino Dean · read it out loud";
   $("pTitle").textContent = d.title;
-  $("pBody").textContent = d.letter;
+  setBody(d.letter);
   $("pVideo").innerHTML = "";
   $("pSig").textContent = DEAN_SIGN;
   $("another").hidden = true; $("favBtn").hidden = true;
@@ -854,7 +878,7 @@ function openVideo(v) {
   currentId = null;
   $("pCat").textContent = "Press play · " + vs.name;
   $("pTitle").textContent = v.title;
-  $("pBody").textContent = v.note;
+  setBody(v.note);
   $("pVideo").innerHTML = ok ? videoBlock(v) : `<div class="soonbox">I'm still recording this one. Check back soon — it'll be worth it.</div>`;
   $("pSig").textContent = SIGN_OFF;
   $("another").hidden = true; $("favBtn").hidden = true;
